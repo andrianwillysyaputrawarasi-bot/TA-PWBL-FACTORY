@@ -247,3 +247,62 @@ export class AuthService {
     const { token } = this.issueSession(user);
     return { ok: true, token };
   }
+
+  async forgotPassword(emailRaw: string) {
+    const email = emailRaw.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      throw new BadRequestException('Masukkan alamat email yang valid.');
+    }
+
+    const user = await this.store.findByEmail(email);
+    let devResetToken: string | undefined;
+
+    if (user) {
+      const { rawToken, expiresAt } = await this.store.createPasswordResetToken(
+        user.id,
+      );
+      if (process.env.NODE_ENV !== 'production') {
+        devResetToken = rawToken;
+        this.logger.log(
+          `[Dev] Reset token untuk ${user.email} (s.d. ${new Date(expiresAt).toISOString()}): ${rawToken}`,
+        );
+      }
+      // Di production, kirim tautan reset lewat layanan email (SMTP / Resend) di sini
+    }
+
+    return {
+      message:
+        'Jika email terdaftar, instruksi reset kata sandi telah dikirim (berlaku 15 menit).',
+      ...(devResetToken ? { devResetToken } : {}),
+    };
+  }
+
+  async resetPassword(tokenRaw: string, password: string) {
+    const token = tokenRaw.trim();
+    if (!token) {
+      throw new BadRequestException('Token reset kata sandi wajib diisi.');
+    }
+    if (password.length < 8) {
+      throw new BadRequestException('Kata sandi baru minimal 8 karakter.');
+    }
+
+    const userId = await this.store.consumePasswordResetToken(token);
+    if (!userId) {
+      throw new BadRequestException(
+        'Token tidak valid atau sudah kedaluwarsa.',
+      );
+    }
+
+    const updated = await this.store.updatePassword(
+      userId,
+      hashPassword(password),
+    );
+    if (!updated) {
+      throw new NotFoundException('Akun tidak ditemukan.');
+    }
+
+    return {
+      message:
+        'Kata sandi berhasil diperbarui. Silakan masuk dengan kata sandi baru.',
+    };
+  }
