@@ -126,3 +126,11 @@ export class AuthController {
     res.setHeader('Set-Cookie', this.buildSessionCookie(token));
     return { message: 'Login berhasil.', user };
   }
+
+  @Post('logout')
+  @HttpCode(HttpStatus.OK)
+  logout(@Res({ passthrough: true }) res: Response) {
+    this.setNoStore(res);
+    res.setHeader('Set-Cookie', this.buildSessionCookie('', 0));
+    return { message: 'Logout berhasil.' };
+  }
