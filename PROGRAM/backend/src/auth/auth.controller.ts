@@ -152,3 +152,41 @@ export class AuthController {
 
     return { user };
   }
+
+  @Get('oauth/:provider')
+  startOAuth(
+    @Param('provider') providerRaw: string,
+    @Query('mode') mode: string | undefined,
+    @Res() res: Response,
+  ) {
+    this.setNoStore(res);
+
+    if (!isValidOAuthProvider(providerRaw)) {
+      return res
+        .status(HttpStatus.BAD_REQUEST)
+        .json({ message: 'Provider OAuth tidak valid.' });
+    }
+
+    const redirectUri = this.getOAuthRedirectUri(providerRaw);
+    const result = this.authService.buildOAuthAuthorization(
+      providerRaw,
+      redirectUri,
+    );
+
+    if ('missingEnv' in result) {
+      const label = providerRaw.charAt(0).toUpperCase() + providerRaw.slice(1);
+      const message = `Login ${label} belum dikonfigurasi di api/.env (${result.missingEnv.join(', ')}). Gunakan "Opsi lainnya" untuk masuk dengan email.`;
+      if (mode === 'url') {
+        return res.status(HttpStatus.SERVICE_UNAVAILABLE).json({ message });
+      }
+      return this.redirectWithError(res, message);
+    }
+
+    res.setHeader('Set-Cookie', this.buildStateCookie(providerRaw, result.state));
+
+    if (mode === 'url') {
+      return res.status(HttpStatus.OK).json({ url: result.url });
+    }
+
+    return res.redirect(result.url);
+  }
