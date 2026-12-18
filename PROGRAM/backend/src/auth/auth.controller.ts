@@ -134,3 +134,21 @@ export class AuthController {
     res.setHeader('Set-Cookie', this.buildSessionCookie('', 0));
     return { message: 'Logout berhasil.' };
   }
+
+  @Get('me')
+  async me(@Req() req: Request, @Res({ passthrough: true }) res: Response) {
+    this.setNoStore(res);
+    const cookies = parseCookies(req.headers.cookie);
+    const rawToken = cookies[SESSION_COOKIE_NAME];
+    const user = await this.authService.getUserFromSessionToken(rawToken);
+
+    if (!user) {
+      if (rawToken) {
+        res.setHeader('Set-Cookie', this.buildSessionCookie('', 0));
+      }
+      res.status(HttpStatus.UNAUTHORIZED);
+      return { user: null };
+    }
+
+    return { user };
+  }
