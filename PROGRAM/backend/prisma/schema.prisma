@@ -108,3 +108,18 @@ model PasswordResetToken {
   @@index([userId])
   @@index([expiresAt])
 }
+
+// -------------------- MODUL BUS & TRAVEL --------------------
+
+model Bus {
+  id           String   @id @default(uuid())
+  operatorName String // Contoh: PO Damri, Puspa Jaya, Travel Lampung Jaya
+  plateNumber  String   @unique
+  busClass     BusClass @default(EKSEKUTIF)
+  totalSeats   Int // Contoh: 32, 40, atau 12 (untuk Travel Hiace)
+  seatLayout   String   @default("2-2") // Contoh: "2-2", "2-1", "1-1"
+  facilities   String[] // Contoh: ["AC", "Toilet", "USB Charger", "Snack"]
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
