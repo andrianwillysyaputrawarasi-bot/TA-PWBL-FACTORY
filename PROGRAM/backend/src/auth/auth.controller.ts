@@ -110,3 +110,19 @@ export class AuthController {
     res.setHeader('Set-Cookie', this.buildSessionCookie(token));
     return { message: 'Akun berhasil dibuat.', user };
   }
+
+  @Post('login')
+  @HttpCode(HttpStatus.OK)
+  async login(
+    @Body() body: unknown,
+    @Res({ passthrough: true }) res: Response,
+  ) {
+    const { user, token } = await this.authService.login({
+      email: readString(body, 'email'),
+      password: readString(body, 'password'),
+    });
+
+    this.setNoStore(res);
+    res.setHeader('Set-Cookie', this.buildSessionCookie(token));
+    return { message: 'Login berhasil.', user };
+  }
