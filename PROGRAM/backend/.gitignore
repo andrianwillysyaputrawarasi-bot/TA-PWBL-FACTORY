@@ -17,6 +17,7 @@ lerna-debug.log*
 
 # OS
 .DS_Store
+Thumbs.db
 
 # Tests
 /coverage
@@ -58,4 +59,10 @@ pids
 # Diagnostic reports (https://nodejs.org/api/report.html)
 report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
 
+# Prisma generated client
 /src/generated/prisma
+
+# AI / Editor agent folders (mencegah warning broken symlink)
+.windsurf/
+.claude/
+.agents/
