@@ -29,3 +29,48 @@ export interface CookieOptions {
   path?: string;
   maxAge?: number;
 }
+
+function getSessionSecret(): string {
+  const secret = process.env.AUTH_SECRET;
+  if (secret && secret.length >= 16) {
+    return secret;
+  }
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error('AUTH_SECRET wajib diset di api/.env (minimal 16 karakter).');
+  }
+  return 'dev-only-lampungtrans-secret-key-2026';
+}
+
+function signToken(encodedPayload: string): string {
+  return crypto
+    .createHmac('sha256', getSessionSecret())
+    .update(encodedPayload)
+    .digest('base64url');
+}
+
+function verifySignedPayload<T extends { exp: number }>(token: string): T | null {
+  const parts = token.split('.');
+  if (parts.length !== 2) return null;
+  const [encodedPayload, signature] = parts;
+  if (!encodedPayload || !signature) return null;
+
+  try {
+    const expectedSig = signToken(encodedPayload);
+    const sigBuf = Buffer.from(signature);
+    const expectedBuf = Buffer.from(expectedSig);
+    if (sigBuf.length !== expectedBuf.length) return null;
+    if (!crypto.timingSafeEqual(sigBuf, expectedBuf)) return null;
+
+    const decoded = JSON.parse(
+      Buffer.from(encodedPayload, 'base64url').toString('utf8'),
+    ) as T;
+
+    if (!decoded.exp || decoded.exp < Math.floor(Date.now() / 1000)) {
+      return null;
+    }
+
+    return decoded;
+  } catch {
+    return null;
+  }
+}
