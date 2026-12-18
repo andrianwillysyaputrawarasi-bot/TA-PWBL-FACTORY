@@ -122,6 +122,7 @@ model Bus {
   isActive     Boolean  @default(true)
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
+  schedules BusSchedule[]
 }
 
 model Route {
@@ -135,6 +136,26 @@ model Route {
   distanceKm     Int?
   estDurationMin Int? // Estimasi durasi dalam menit
   createdAt      DateTime @default(now())
+  schedules BusSchedule[]
 
   @@unique([originCity, originPoint, destCity, destPoint])
+  
+}
+
+model BusSchedule {
+  id            String   @id @default(uuid())
+  busId         String
+  routeId       String
+  departureTime DateTime
+  arrivalTime   DateTime
+  price         Decimal  @db.Decimal(12, 2)
+  status        String   @default("SCHEDULED") // SCHEDULED, DEPARTED, CANCELLED
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  bus   Bus   @relation(fields: [busId], references: [id])
+  route Route @relation(fields: [routeId], references: [id])
+
+  @@index([departureTime])
+  @@index([routeId, departureTime])
 }
