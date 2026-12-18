@@ -5,3 +5,59 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+// ==================== ENUMS ====================
+
+enum Role {
+  CUSTOMER
+  OPERATOR
+  ADMIN
+}
+
+enum OAuthProvider {
+  GOOGLE
+  FACEBOOK
+  APPLE
+}
+
+enum BusClass {
+  EKONOMI
+  BISNIS
+  EKSEKUTIF
+  SLEEPER
+}
+
+enum BookingStatus {
+  PENDING_PAYMENT
+  CONFIRMED
+  CANCELLED
+  EXPIRED
+  COMPLETED
+}
+
+enum PaymentStatus {
+  UNPAID
+  PAID
+  FAILED
+  EXPIRED
+  REFUNDED
+}
+
+enum RentalServiceType {
+  LEPAS_KUNCI
+  DENGAN_SOPIR
+}
+
+enum DocumentVerificationStatus {
+  NOT_REQUIRED
+  PENDING_REVIEW
+  APPROVED
+  REJECTED
+}
+
+enum ReportCategory {
+  LAPORAN_BUS
+  LAPORAN_RENTAL
+  MANIFEST_PENUMPANG
+  ARSIP_KEUANGAN
+}
