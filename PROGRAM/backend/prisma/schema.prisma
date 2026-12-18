@@ -78,6 +78,7 @@ model User {
   updatedAt    DateTime @updatedAt
   oauthAccounts OAuthAccount[]
   resetTokens   PasswordResetToken[]
+  seatLocks     SeatLock[]
 }
 
 
@@ -152,10 +153,27 @@ model BusSchedule {
   status        String   @default("SCHEDULED") // SCHEDULED, DEPARTED, CANCELLED
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
+  seatLocks   SeatLock[]
 
   bus   Bus   @relation(fields: [busId], references: [id])
   route Route @relation(fields: [routeId], references: [id])
 
   @@index([departureTime])
   @@index([routeId, departureTime])
+}
+
+model SeatLock {
+  id         String   @id @default(uuid())
+  scheduleId String
+  seatNumber String // Contoh: "1A", "1B", "4D"
+  userId     String
+  expiresAt  DateTime // Waktu kedaluwarsa lock (misal +15 menit)
+  createdAt  DateTime @default(now())
+
+  schedule BusSchedule @relation(fields: [scheduleId], references: [id], onDelete: Cascade)
+  user     User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // Mencegah 2 user mengunci kursi yang sama di jadwal yang sama
+  @@unique([scheduleId, seatNumber])
+  @@index([expiresAt])
 }
