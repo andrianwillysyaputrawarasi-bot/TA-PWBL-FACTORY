@@ -36,3 +36,26 @@ const FROM_PRISMA_PROVIDER: Record<PrismaOAuthProvider, OAuthProvider> = {
   [PrismaOAuthProvider.FACEBOOK]: 'facebook',
   [PrismaOAuthProvider.APPLE]: 'apple',
 };
+
+@Injectable()
+export class AuthStoreService {
+  constructor(private readonly prisma: PrismaService) {}
+
+  private toUserRecord(user: PrismaUserWithOAuth): UserRecord {
+    const oauthProviders: Partial<Record<OAuthProvider, string>> = {};
+    for (const account of user.oauthAccounts) {
+      const key = FROM_PRISMA_PROVIDER[account.provider];
+      oauthProviders[key] = account.providerAccountId;
+    }
+
+    return {
+      id: user.id,
+      name: user.fullName,
+      email: user.email,
+      passwordHash: user.passwordHash,
+      oauthProviders,
+      // Menjaga kompatibilitas dengan PublicUser ('USER' | 'ADMIN') di auth.service.ts
+      role: user.role === 'ADMIN' ? 'ADMIN' : 'USER',
+      createdAt: user.createdAt.toISOString(),
+    };
+  }
