@@ -59,3 +59,38 @@ export class AuthController {
     if (process.env.COOKIE_SECURE === 'false') return false;
     return process.env.NODE_ENV === 'production';
   }
+
+  private buildSessionCookie(token: string, maxAge = SESSION_MAX_AGE_SECONDS) {
+    return serializeCookie(SESSION_COOKIE_NAME, token, {
+      httpOnly: true,
+      sameSite: 'lax',
+      secure: this.isSecureCookie(),
+      path: '/',
+      maxAge,
+    });
+  }
+
+  private buildStateCookie(
+    provider: OAuthProvider,
+    value: string,
+    maxAge = OAUTH_STATE_MAX_AGE_SECONDS,
+  ) {
+    const isApple = provider === 'apple';
+    return serializeCookie(OAUTH_STATE_COOKIE_NAME, value, {
+      httpOnly: true,
+      sameSite: isApple ? 'none' : 'lax',
+      secure: this.isSecureCookie(isApple),
+      path: '/',
+      maxAge,
+    });
+  }
+
+  private setNoStore(res: Response) {
+    res.setHeader('Cache-Control', 'no-store');
+  }
+
+  private redirectWithError(res: Response, message: string) {
+    return res.redirect(
+      `${this.getFrontendUrl()}/?auth_error=${encodeURIComponent(message)}`,
+    );
+  }
