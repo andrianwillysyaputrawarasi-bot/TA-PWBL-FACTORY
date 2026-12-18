@@ -94,3 +94,19 @@ export class AuthController {
       `${this.getFrontendUrl()}/?auth_error=${encodeURIComponent(message)}`,
     );
   }
+
+  @Post('register')
+  async register(
+    @Body() body: unknown,
+    @Res({ passthrough: true }) res: Response,
+  ) {
+    const { user, token } = await this.authService.register({
+      name: readString(body, 'name'),
+      email: readString(body, 'email'),
+      password: readString(body, 'password'),
+    });
+
+    this.setNoStore(res);
+    res.setHeader('Set-Cookie', this.buildSessionCookie(token));
+    return { message: 'Akun berhasil dibuat.', user };
+  }
