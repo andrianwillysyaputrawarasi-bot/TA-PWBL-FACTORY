@@ -279,3 +279,27 @@ export class AuthController {
       );
     }
   }
+
+  @Post('forgot-password')
+  @HttpCode(HttpStatus.OK)
+  @Header('Cache-Control', 'no-store')
+  forgotPassword(@Body() body: unknown) {
+    return this.authService.forgotPassword(readString(body, 'email'));
+  }
+
+  @Post('reset-password')
+  @HttpCode(HttpStatus.OK)
+  async resetPassword(
+    @Body() body: unknown,
+    @Res({ passthrough: true }) res: Response,
+  ) {
+    const result = await this.authService.resetPassword(
+      readString(body, 'token'),
+      readString(body, 'password'),
+    );
+
+    this.setNoStore(res);
+    res.setHeader('Set-Cookie', this.buildSessionCookie('', 0));
+    return result;
+  }
+}
