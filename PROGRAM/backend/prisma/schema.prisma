@@ -214,3 +214,21 @@ model BusBookingSeat {
   // Proteksi keras di level PostgreSQL agar 1 kursi tidak pernah terjual ganda
   @@unique([scheduleId, seatNumber])
 }
+
+// -------------------- MODUL PENYEWAAN MOBIL --------------------
+
+model Car {
+  id              String   @id @default(uuid())
+  brand           String // Contoh: "Toyota", "Honda", "Daihatsu"
+  model           String // Contoh: "Avanza Veloz", "Innova Zenix", "Brio"
+  year            Int
+  plateNumber     String   @unique
+  transmission    String // "MATIC" atau "MANUAL"
+  seatCapacity    Int
+  priceSelfDrive  Decimal  @db.Decimal(12, 2) // Tarif lepas kunci / hari
+  priceWithDriver Decimal  @db.Decimal(12, 2) // Tarif dengan sopir / hari
+  imageUrl        String?
+  isAvailable     Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
