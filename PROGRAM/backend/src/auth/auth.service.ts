@@ -128,3 +128,122 @@ export class AuthService {
     const user = await this.store.findById(session.sub);
     return user ? this.toPublicUser(user) : null;
   }
+
+  buildOAuthAuthorization(
+    provider: OAuthProvider,
+    redirectUri: string,
+  ): { url: string; state: string } | { missingEnv: string[] } {
+    const state = createOAuthStateToken(provider);
+
+    if (provider === 'google') {
+      const clientId = process.env.GOOGLE_CLIENT_ID;
+      const clientSecret = process.env.GOOGLE_CLIENT_SECRET;
+      if (!clientId || !clientSecret) {
+        return { missingEnv: ['GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET'] };
+      }
+      const params = new URLSearchParams({
+        client_id: clientId,
+        redirect_uri: redirectUri,
+        response_type: 'code',
+        scope: 'openid email profile',
+        state,
+        prompt: 'select_account',
+      });
+      return {
+        url: `https://accounts.google.com/o/oauth2/v2/auth?${params.toString()}`,
+        state,
+      };
+    }
+
+    if (provider === 'facebook') {
+      const clientId = process.env.FACEBOOK_CLIENT_ID;
+      const clientSecret = process.env.FACEBOOK_CLIENT_SECRET;
+      if (!clientId || !clientSecret) {
+        return { missingEnv: ['FACEBOOK_CLIENT_ID', 'FACEBOOK_CLIENT_SECRET'] };
+      }
+      const params = new URLSearchParams({
+        client_id: clientId,
+        redirect_uri: redirectUri,
+        response_type: 'code',
+        scope: 'email,public_profile',
+        state,
+      });
+      return {
+        url: `https://www.facebook.com/dialog/oauth?${params.toString()}`,
+        state,
+      };
+    }
+
+    const clientId = process.env.APPLE_CLIENT_ID;
+    const teamId = process.env.APPLE_TEAM_ID;
+    const keyId = process.env.APPLE_KEY_ID;
+    const privateKey = process.env.APPLE_PRIVATE_KEY;
+    if (!clientId || !teamId || !keyId || !privateKey) {
+      return {
+        missingEnv: [
+          'APPLE_CLIENT_ID',
+          'APPLE_TEAM_ID',
+          'APPLE_KEY_ID',
+          'APPLE_PRIVATE_KEY',
+        ],
+      };
+    }
+    const params = new URLSearchParams({
+      client_id: clientId,
+      redirect_uri: redirectUri,
+      response_type: 'code',
+      response_mode: 'form_post',
+      scope: 'name email',
+      state,
+    });
+    return {
+      url: `https://appleid.apple.com/auth/authorize?${params.toString()}`,
+      state,
+    };
+  }
+
+  async completeOAuthCallback(input: {
+    provider: OAuthProvider;
+    code: string | null;
+    state: string | null;
+    cookieState: string;
+    redirectUri: string;
+    appleUserJson?: string | null;
+  }): Promise<{ ok: true; token: string } | { ok: false; message: string }> {
+    if (
+      !input.code ||
+      !input.state ||
+      !input.cookieState ||
+      input.state !== input.cookieState ||
+      !verifyOAuthStateToken(input.state, input.provider)
+    ) {
+      return {
+        ok: false,
+        message:
+          'Sesi verifikasi OAuth tidak valid atau sudah kedaluwarsa. Silakan ulangi.',
+      };
+    }
+
+    const profile =
+      input.provider === 'google'
+        ? await this.exchangeGoogle(input.code, input.redirectUri)
+        : input.provider === 'facebook'
+          ? await this.exchangeFacebook(input.code, input.redirectUri)
+          : await this.exchangeApple(
+              input.code,
+              input.redirectUri,
+              input.appleUserJson,
+            );
+
+    if (!profile) {
+      return {
+        ok: false,
+        message:
+          'Gagal mengambil profil email terverifikasi dari penyedia login.',
+      };
+    }
+
+    const user = await this.store.upsertOAuthUser(profile);
+    const { token } = this.issueSession(user);
+    return { ok: true, token };
+  }
