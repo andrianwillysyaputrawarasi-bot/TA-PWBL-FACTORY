@@ -74,3 +74,50 @@ function verifySignedPayload<T extends { exp: number }>(token: string): T | null
     return null;
   }
 }
+
+export function isValidOAuthProvider(value: string): value is OAuthProvider {
+  return value === 'google' || value === 'facebook' || value === 'apple';
+}
+
+export function parseCookies(cookieHeader?: string): Record<string, string> {
+  const cookies: Record<string, string> = {};
+  if (!cookieHeader) return cookies;
+
+  for (const part of cookieHeader.split(';')) {
+    const eqIndex = part.indexOf('=');
+    if (eqIndex === -1) continue;
+    const key = part.slice(0, eqIndex).trim();
+    const rawValue = part.slice(eqIndex + 1).trim();
+    if (!key) continue;
+    try {
+      cookies[key] = decodeURIComponent(rawValue);
+    } catch {
+      cookies[key] = rawValue;
+    }
+  }
+  return cookies;
+}
+
+export function serializeCookie(
+  name: string,
+  value: string,
+  options: CookieOptions = {},
+): string {
+  const segments = [`${name}=${encodeURIComponent(value)}`];
+  segments.push(`Path=${options.path ?? '/'}`);
+  if (typeof options.maxAge === 'number') {
+    segments.push(`Max-Age=${options.maxAge}`);
+  }
+  if (options.httpOnly) {
+    segments.push('HttpOnly');
+  }
+  if (options.sameSite) {
+    const label =
+      options.sameSite.charAt(0).toUpperCase() + options.sameSite.slice(1);
+    segments.push(`SameSite=${label}`);
+  }
+  if (options.secure) {
+    segments.push('Secure');
+  }
+  return segments.join('; ');
+}
