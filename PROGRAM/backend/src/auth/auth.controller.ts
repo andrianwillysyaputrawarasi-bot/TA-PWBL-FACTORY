@@ -32,3 +32,30 @@ function readString(body: unknown, key: string): string {
   const value = (body as Record<string, unknown>)[key];
   return typeof value === 'string' ? value : '';
 }
+
+@Controller('api/auth')
+export class AuthController {
+  private readonly logger = new Logger(AuthController.name);
+
+  constructor(private readonly authService: AuthService) {}
+
+  private getFrontendUrl(): string {
+    return (process.env.FRONTEND_URL ?? 'http://localhost:3000').replace(
+      /\/$/,
+      '',
+    );
+  }
+
+  private getOAuthRedirectUri(provider: OAuthProvider): string {
+    const base = (
+      process.env.OAUTH_REDIRECT_BASE_URL ?? this.getFrontendUrl()
+    ).replace(/\/$/, '');
+    return `${base}/api/auth/oauth/${provider}/callback`;
+  }
+
+  private isSecureCookie(forceSecure = false): boolean {
+    if (forceSecure) return true;
+    if (process.env.COOKIE_SECURE === 'true') return true;
+    if (process.env.COOKIE_SECURE === 'false') return false;
+    return process.env.NODE_ENV === 'production';
+  }
