@@ -93,3 +93,96 @@ export class AuthStoreService {
     });
     return this.toUserRecord(user);
   }
+
+  async upsertOAuthUser(input: {
+    provider: OAuthProvider;
+    providerAccountId: string;
+    email: string;
+    name?: string;
+  }): Promise<UserRecord> {
+    const normalizedEmail = input.email.trim().toLowerCase();
+    const prismaProvider = TO_PRISMA_PROVIDER[input.provider];
+    const trimmedName = input.name?.trim();
+
+    return this.prisma.$transaction(async (tx) => {
+      const byProvider = await tx.oAuthAccount.findUnique({
+        where: {
+          provider_providerAccountId: {
+            provider: prismaProvider,
+            providerAccountId: input.providerAccountId,
+          },
+        },
+        include: {
+          user: { include: { oauthAccounts: true } },
+        },
+      });
+
+      if (byProvider) {
+        if (!byProvider.user.fullName && trimmedName) {
+          const updated = await tx.user.update({
+            where: { id: byProvider.user.id },
+            data: { fullName: trimmedName },
+            include: { oauthAccounts: true },
+          });
+          return this.toUserRecord(updated);
+        }
+        return this.toUserRecord(byProvider.user);
+      }
+
+      const byEmail = await tx.user.findUnique({
+        where: { email: normalizedEmail },
+        include: { oauthAccounts: true },
+      });
+
+      if (byEmail) {
+        await tx.oAuthAccount.upsert({
+          where: {
+            userId_provider: {
+              userId: byEmail.id,
+              provider: prismaProvider,
+            },
+          },
+          create: {
+            userId: byEmail.id,
+            provider: prismaProvider,
+            providerAccountId: input.providerAccountId,
+          },
+          update: {
+            providerAccountId: input.providerAccountId,
+          },
+        });
+
+        const updated =
+          !byEmail.fullName && trimmedName
+            ? await tx.user.update({
+                where: { id: byEmail.id },
+                data: { fullName: trimmedName },
+                include: { oauthAccounts: true },
+              })
+            : await tx.user.findUniqueOrThrow({
+                where: { id: byEmail.id },
+                include: { oauthAccounts: true },
+              });
+
+        return this.toUserRecord(updated);
+      }
+
+      const fallbackName = normalizedEmail.split('@')[0] || 'Pelanggan';
+      const created = await tx.user.create({
+        data: {
+          fullName: trimmedName || fallbackName,
+          email: normalizedEmail,
+          passwordHash: null,
+          oauthAccounts: {
+            create: {
+              provider: prismaProvider,
+              providerAccountId: input.providerAccountId,
+            },
+          },
+        },
+        include: { oauthAccounts: true },
+      });
+
+      return this.toUserRecord(created);
+    });
+  }
