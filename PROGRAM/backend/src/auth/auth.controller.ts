@@ -190,3 +190,92 @@ export class AuthController {
 
     return res.redirect(result.url);
   }
+
+  @Get('oauth/:provider/callback')
+  async handleOAuthGetCallback(
+    @Param('provider') providerRaw: string,
+    @Query('code') code: string | undefined,
+    @Query('state') state: string | undefined,
+    @Query('error') oauthError: string | undefined,
+    @Req() req: Request,
+    @Res() res: Response,
+  ) {
+    return this.processOAuthCallback(providerRaw, req, res, {
+      code: typeof code === 'string' ? code : null,
+      state: typeof state === 'string' ? state : null,
+      oauthError: typeof oauthError === 'string' ? oauthError : null,
+    });
+  }
+
+  @Post('oauth/:provider/callback')
+  async handleOAuthPostCallback(
+    @Param('provider') providerRaw: string,
+    @Body() body: unknown,
+    @Req() req: Request,
+    @Res() res: Response,
+  ) {
+    return this.processOAuthCallback(providerRaw, req, res, {
+      code: readString(body, 'code') || null,
+      state: readString(body, 'state') || null,
+      oauthError: readString(body, 'error') || null,
+      appleUserJson: readString(body, 'user') || null,
+    });
+  }
+
+  private async processOAuthCallback(
+    providerRaw: string,
+    req: Request,
+    res: Response,
+    params: {
+      code: string | null;
+      state: string | null;
+      oauthError: string | null;
+      appleUserJson?: string | null;
+    },
+  ) {
+    this.setNoStore(res);
+
+    if (!isValidOAuthProvider(providerRaw)) {
+      return this.redirectWithError(res, 'Provider OAuth tidak valid.');
+    }
+
+    const clearState = this.buildStateCookie(providerRaw, '', 0);
+
+    if (params.oauthError) {
+      res.setHeader('Set-Cookie', clearState);
+      return this.redirectWithError(res, 'Login dibatalkan oleh pengguna.');
+    }
+
+    try {
+      const cookies = parseCookies(req.headers.cookie);
+      const outcome = await this.authService.completeOAuthCallback({
+        provider: providerRaw,
+        code: params.code,
+        state: params.state,
+        cookieState: cookies[OAUTH_STATE_COOKIE_NAME] ?? '',
+        redirectUri: this.getOAuthRedirectUri(providerRaw),
+        appleUserJson: params.appleUserJson,
+      });
+
+      if (!outcome.ok) {
+        res.setHeader('Set-Cookie', clearState);
+        return this.redirectWithError(res, outcome.message);
+      }
+
+      res.setHeader('Set-Cookie', [
+        clearState,
+        this.buildSessionCookie(outcome.token),
+      ]);
+      return res.redirect(`${this.getFrontendUrl()}/`);
+    } catch (error) {
+      this.logger.error(
+        `OAuth callback gagal untuk provider "${providerRaw}"`,
+        error instanceof Error ? error.stack : String(error),
+      );
+      res.setHeader('Set-Cookie', clearState);
+      return this.redirectWithError(
+        res,
+        'Terjadi gangguan saat memproses login sosial.',
+      );
+    }
+  }
