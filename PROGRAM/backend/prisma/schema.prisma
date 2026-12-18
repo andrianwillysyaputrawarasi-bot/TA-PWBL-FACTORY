@@ -61,3 +61,19 @@ enum ReportCategory {
   MANIFEST_PENUMPANG
   ARSIP_KEUANGAN
 }
+
+// ==================== MODELS ====================
+
+model User {
+  id           String   @id @default(uuid())
+  fullName     String
+  email        String   @unique
+  phone        String?  @unique // Opsional agar register email & login OAuth tidak gagal
+  passwordHash String? // Opsional untuk akun yang mendaftar lewat Google/Apple/Facebook
+  role         Role     @default(CUSTOMER)
+  ktpUrl       String? // Disimpan untuk kebutuhan sewa mobil lepas kunci
+  simAUrl      String?
+  isVerified   Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
