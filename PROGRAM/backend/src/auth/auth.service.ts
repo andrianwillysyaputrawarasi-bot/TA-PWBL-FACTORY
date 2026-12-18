@@ -306,3 +306,162 @@ export class AuthService {
         'Kata sandi berhasil diperbarui. Silakan masuk dengan kata sandi baru.',
     };
   }
+
+  private async exchangeGoogle(
+    code: string,
+    redirectUri: string,
+  ): Promise<NormalizedOAuthProfile | null> {
+    const tokenRes = await fetch('https://oauth2.googleapis.com/token', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({
+        code,
+        client_id: process.env.GOOGLE_CLIENT_ID ?? '',
+        client_secret: process.env.GOOGLE_CLIENT_SECRET ?? '',
+        redirect_uri: redirectUri,
+        grant_type: 'authorization_code',
+      }),
+    });
+    if (!tokenRes.ok) return null;
+
+    const tokenData = (await tokenRes.json()) as { access_token?: string };
+    if (!tokenData.access_token) return null;
+
+    const profileRes = await fetch(
+      'https://openidconnect.googleapis.com/v1/userinfo',
+      { headers: { Authorization: `Bearer ${tokenData.access_token}` } },
+    );
+    if (!profileRes.ok) return null;
+
+    const profile = (await profileRes.json()) as {
+      sub?: string;
+      email?: string;
+      email_verified?: boolean;
+      name?: string;
+    };
+    if (!profile.sub || !profile.email || profile.email_verified === false) {
+      return null;
+    }
+
+    return {
+      provider: 'google',
+      providerAccountId: profile.sub,
+      email: profile.email,
+      name: profile.name,
+    };
+  }
+
+  private async exchangeFacebook(
+    code: string,
+    redirectUri: string,
+  ): Promise<NormalizedOAuthProfile | null> {
+    const tokenParams = new URLSearchParams({
+      client_id: process.env.FACEBOOK_CLIENT_ID ?? '',
+      client_secret: process.env.FACEBOOK_CLIENT_SECRET ?? '',
+      redirect_uri: redirectUri,
+      code,
+    });
+
+    const tokenRes = await fetch(
+      `https://graph.facebook.com/oauth/access_token?${tokenParams.toString()}`,
+    );
+    if (!tokenRes.ok) return null;
+
+    const tokenData = (await tokenRes.json()) as { access_token?: string };
+    if (!tokenData.access_token) return null;
+
+    const profileRes = await fetch(
+      'https://graph.facebook.com/me?fields=id,name,email',
+      { headers: { Authorization: `Bearer ${tokenData.access_token}` } },
+    );
+    if (!profileRes.ok) return null;
+
+    const profile = (await profileRes.json()) as {
+      id?: string;
+      name?: string;
+      email?: string;
+    };
+    if (!profile.id || !profile.email) return null;
+
+    return {
+      provider: 'facebook',
+      providerAccountId: profile.id,
+      email: profile.email,
+      name: profile.name,
+    };
+  }
+
+  private async exchangeApple(
+    code: string,
+    redirectUri: string,
+    rawUserJson?: string | null,
+  ): Promise<NormalizedOAuthProfile | null> {
+    const clientId = process.env.APPLE_CLIENT_ID ?? '';
+    const clientSecret = createAppleClientSecret();
+
+    const tokenRes = await fetch('https://appleid.apple.com/auth/token', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({
+        client_id: clientId,
+        client_secret: clientSecret,
+        code,
+        grant_type: 'authorization_code',
+        redirect_uri: redirectUri,
+      }),
+    });
+    if (!tokenRes.ok) return null;
+
+    const tokenData = (await tokenRes.json()) as { id_token?: string };
+    if (!tokenData.id_token) return null;
+
+    const parts = tokenData.id_token.split('.');
+    if (parts.length !== 3) return null;
+
+    const claims = JSON.parse(
+      Buffer.from(parts[1], 'base64url').toString('utf8'),
+    ) as {
+      iss?: string;
+      aud?: string;
+      exp?: number;
+      sub?: string;
+      email?: string;
+    };
+
+    if (
+      claims.iss !== 'https://appleid.apple.com' ||
+      claims.aud !== clientId ||
+      !claims.exp ||
+      claims.exp < Math.floor(Date.now() / 1000) ||
+      !claims.sub ||
+      !claims.email
+    ) {
+      return null;
+    }
+
+    let displayName: string | undefined;
+    if (rawUserJson) {
+      try {
+        const parsed = JSON.parse(rawUserJson) as {
+          name?: { firstName?: string; lastName?: string };
+        };
+        const combined = [parsed.name?.firstName, parsed.name?.lastName]
+          .filter(
+            (part): part is string =>
+              typeof part === 'string' && part.trim().length > 0,
+          )
+          .join(' ');
+        if (combined) displayName = combined;
+      } catch {
+        // Apple hanya mengirim nama saat otorisasi pertama
+      }
+    }
+
+    return {
+      provider: 'apple',
+      providerAccountId: claims.sub,
+      email: claims.email,
+      name: displayName,
+    };
+  }
+}
