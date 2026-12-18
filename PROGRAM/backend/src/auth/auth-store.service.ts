@@ -59,3 +59,37 @@ export class AuthStoreService {
       createdAt: user.createdAt.toISOString(),
     };
   }
+
+  async findByEmail(email: string): Promise<UserRecord | undefined> {
+    const normalized = email.trim().toLowerCase();
+    const user = await this.prisma.user.findUnique({
+      where: { email: normalized },
+      include: { oauthAccounts: true },
+    });
+    return user ? this.toUserRecord(user) : undefined;
+  }
+
+  async findById(id: string): Promise<UserRecord | undefined> {
+    const user = await this.prisma.user.findUnique({
+      where: { id },
+      include: { oauthAccounts: true },
+    });
+    return user ? this.toUserRecord(user) : undefined;
+  }
+
+  async createUser(input: {
+    name: string;
+    email: string;
+    passwordHash: string;
+  }): Promise<UserRecord> {
+    const user = await this.prisma.user.create({
+      data: {
+        fullName: input.name.trim(),
+        email: input.email.trim().toLowerCase(),
+        passwordHash: input.passwordHash,
+        // role otomatis memakai default schema.prisma (CUSTOMER)
+      },
+      include: { oauthAccounts: true },
+    });
+    return this.toUserRecord(user);
+  }
