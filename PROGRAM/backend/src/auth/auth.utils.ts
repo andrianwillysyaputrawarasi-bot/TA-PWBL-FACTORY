@@ -148,3 +148,74 @@ export function generateResetToken(): string {
 export function hashResetToken(rawToken: string): string {
   return crypto.createHash('sha256').update(rawToken).digest('hex');
 }
+
+export function createSessionToken(user: Omit<SessionPayload, 'exp'>): string {
+  const payload: SessionPayload = {
+    ...user,
+    exp: Math.floor(Date.now() / 1000) + SESSION_MAX_AGE_SECONDS,
+  };
+  const encodedPayload = Buffer.from(JSON.stringify(payload), 'utf8').toString(
+    'base64url',
+  );
+  return `${encodedPayload}.${signToken(encodedPayload)}`;
+}
+
+export function verifySessionToken(token: string): SessionPayload | null {
+  return verifySignedPayload<SessionPayload>(token);
+}
+
+export function createOAuthStateToken(provider: OAuthProvider): string {
+  const payload: OAuthStatePayload = {
+    nonce: crypto.randomBytes(16).toString('base64url'),
+    provider,
+    exp: Math.floor(Date.now() / 1000) + OAUTH_STATE_MAX_AGE_SECONDS,
+  };
+  const encodedPayload = Buffer.from(JSON.stringify(payload), 'utf8').toString(
+    'base64url',
+  );
+  return `${encodedPayload}.${signToken(encodedPayload)}`;
+}
+
+export function verifyOAuthStateToken(
+  token: string,
+  expectedProvider: OAuthProvider,
+): boolean {
+  const payload = verifySignedPayload<OAuthStatePayload>(token);
+  return payload !== null && payload.provider === expectedProvider;
+}
+
+export function createAppleClientSecret(): string {
+  const teamId = process.env.APPLE_TEAM_ID ?? '';
+  const keyId = process.env.APPLE_KEY_ID ?? '';
+  const clientId = process.env.APPLE_CLIENT_ID ?? '';
+  const rawPrivateKey = (process.env.APPLE_PRIVATE_KEY ?? '').replace(
+    /\\n/g,
+    '\n',
+  );
+
+  const now = Math.floor(Date.now() / 1000);
+  const header = Buffer.from(
+    JSON.stringify({ alg: 'ES256', kid: keyId }),
+    'utf8',
+  ).toString('base64url');
+  const payload = Buffer.from(
+    JSON.stringify({
+      iss: teamId,
+      iat: now,
+      exp: now + 60 * 5,
+      aud: 'https://appleid.apple.com',
+      sub: clientId,
+    }),
+    'utf8',
+  ).toString('base64url');
+
+  const signingInput = `${header}.${payload}`;
+  const signer = crypto.createSign('SHA256');
+  signer.update(signingInput);
+  signer.end();
+  const signature = signer
+    .sign({ key: rawPrivateKey, dsaEncoding: 'ieee-p1363' })
+    .toString('base64url');
+
+  return `${signingInput}.${signature}`;
+}
