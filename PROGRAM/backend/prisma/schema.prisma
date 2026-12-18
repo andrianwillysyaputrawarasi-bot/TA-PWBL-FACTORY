@@ -81,6 +81,7 @@ model User {
   seatLocks     SeatLock[]
   busBookings   BusBooking[]
   carBookings   CarBooking[]
+  reports       ReportArchive[]
 }
 
 
@@ -263,7 +264,7 @@ model CarBooking {
   @@index([carId, startDate, endDate])
 }
 
-// -------------------- PEMBAYARAN & ARSIP LAPORAN --------------------
+
 
 model Payment {
   id            String        @id @default(uuid())
@@ -281,4 +282,20 @@ model Payment {
 
   busBooking BusBooking? @relation(fields: [busBookingId], references: [id])
   carBooking CarBooking? @relation(fields: [carBookingId], references: [id])
+}
+model ReportArchive {
+  id            String         @id @default(uuid())
+  title         String 
+  category      ReportCategory
+  fileFormat    String 
+  fileName      String 
+  relativePath  String 
+  periodStart   DateTime
+  periodEnd     DateTime
+  generatedById String
+  createdAt     DateTime       @default(now())
+
+  generatedBy User @relation(fields: [generatedById], references: [id])
+
+  @@index([category, createdAt])
 }
