@@ -156,6 +156,7 @@ model BusSchedule {
   updatedAt     DateTime @updatedAt
   seatLocks   SeatLock[]
   bookings    BusBooking[]
+  bookedSeats BusBookingSeat[]
 
   bus   Bus   @relation(fields: [busId], references: [id])
   route Route @relation(fields: [routeId], references: [id])
@@ -192,7 +193,24 @@ model BusBooking {
   qrCodeData    String? // Payload unik untuk validasi e-ticket
   createdAt     DateTime      @default(now())
   updatedAt     DateTime      @updatedAt
+  seats    BusBookingSeat[]
 
   user     User        @relation(fields: [userId], references: [id])
   schedule BusSchedule @relation(fields: [scheduleId], references: [id])
+}
+
+model BusBookingSeat {
+  id             String  @id @default(uuid())
+  bookingId      String
+  scheduleId     String
+  seatNumber     String
+  passengerName  String
+  passengerPhone String?
+  passengerIdNum String? // NIK / No. Identitas penumpang
+
+  booking  BusBooking  @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  schedule BusSchedule @relation(fields: [scheduleId], references: [id])
+
+  // Proteksi keras di level PostgreSQL agar 1 kursi tidak pernah terjual ganda
+  @@unique([scheduleId, seatNumber])
 }
