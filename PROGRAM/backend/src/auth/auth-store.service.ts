@@ -186,3 +186,67 @@ export class AuthStoreService {
       return this.toUserRecord(created);
     });
   }
+
+  async updatePassword(
+    userId: string,
+    newPasswordHash: string,
+  ): Promise<boolean> {
+    const result = await this.prisma.user.updateMany({
+      where: { id: userId },
+      data: { passwordHash: newPasswordHash },
+    });
+    return result.count > 0;
+  }
+
+  async createPasswordResetToken(userId: string): Promise<{
+    rawToken: string;
+    expiresAt: number;
+  }> {
+    const now = new Date();
+    const rawToken = generateResetToken();
+    const expiresAtDate = new Date(now.getTime() + 1000 * 60 * 15); // 15 menit
+
+    await this.prisma.$transaction([
+      this.prisma.passwordResetToken.deleteMany({
+        where: {
+          OR: [{ userId }, { expiresAt: { lte: now } }],
+        },
+      }),
+      this.prisma.passwordResetToken.create({
+        data: {
+          userId,
+          tokenHash: hashResetToken(rawToken),
+          expiresAt: expiresAtDate,
+        },
+      }),
+    ]);
+
+    return { rawToken, expiresAt: expiresAtDate.getTime() };
+  }
+
+  async consumePasswordResetToken(rawToken: string): Promise<string | null> {
+    const tokenHash = hashResetToken(rawToken);
+    const now = new Date();
+
+    return this.prisma.$transaction(async (tx) => {
+      const record = await tx.passwordResetToken.findUnique({
+        where: { tokenHash },
+      });
+      if (!record || record.usedAt !== null || record.expiresAt <= now) {
+        return null;
+      }
+
+      const claimed = await tx.passwordResetToken.updateMany({
+        where: {
+          id: record.id,
+          usedAt: null,
+          expiresAt: { gt: now },
+        },
+        data: { usedAt: now },
+      });
+
+      if (claimed.count === 0) return null;
+      return record.userId;
+    });
+  }
+}
