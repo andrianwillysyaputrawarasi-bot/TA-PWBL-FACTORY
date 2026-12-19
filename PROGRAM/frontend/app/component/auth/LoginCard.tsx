@@ -240,3 +240,18 @@ if (!response.ok) {
     <span>{statusMessage}</span>
   </div>
 )}
+
+<button
+  type="submit"
+  disabled={isLoading}
+  className="mt-2 flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#0064D2] text-sm font-bold text-white shadow-sm transition hover:bg-[#0052AD] disabled:cursor-not-allowed disabled:opacity-65"
+>
+  {isLoading ? (
+    <>
+      <Loader2 className="h-4 w-4 animate-spin" />
+      <span>Memproses...</span>
+    </>
+  ) : (
+    <span>{authMode === 'login' ? 'Masuk' : 'Buat Akun'}</span>
+  )}
+</button>
