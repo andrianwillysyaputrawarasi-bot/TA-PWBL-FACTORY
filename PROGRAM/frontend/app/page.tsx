@@ -36,3 +36,9 @@ const handleSelectCar = (car: (typeof POPULAR_CARS)[number]) => {
 useEffect(() => {
   setAuthMode(initialMode);
 }, [initialMode]);
+
+} catch {
+  // Abaikan gangguan jaringan sementara agar state loading tetap pulih
+} finally {
+  setIsLoggingOut(false);
+}
