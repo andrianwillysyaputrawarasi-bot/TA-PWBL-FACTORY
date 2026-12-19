@@ -8,3 +8,27 @@ import {
 } from 'lucide-react';
 import LoginCard, { type AuthUser } from '../auth/LoginCard';
 import TravelGehLogo from '../TravelGehLogo';
+
+{/* Top Utility Bar */}
+<div className="border-b border-white/15 bg-black/20 backdrop-blur-[2px]">
+  <div className="mx-auto flex max-w-7xl items-center justify-end gap-5 px-4 py-1.5 text-xs font-medium text-white/90 sm:px-6">
+    <button
+      type="button"
+      onClick={() => navigateTo('/promo')}
+      className="flex cursor-pointer items-center gap-1.5 transition hover:text-white"
+    >
+      <span className="flex h-4 w-4 items-center justify-center rounded-full bg-pink-500 text-white">
+        <Tag className="h-2.5 w-2.5" />
+      </span>
+      <span>Promo</span>
+    </button>
+
+    <button
+      type="button"
+      onClick={() => navigateTo('/cek-pesanan')}
+      className="cursor-pointer transition hover:text-white"
+    >
+      Cek Pesanan
+    </button>
+  </div>
+</div>
