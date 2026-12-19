@@ -15,3 +15,6 @@ export default function HomePage() {
 
 {/* 1. Navbar & Hero Pencarian Bus / Sewa Mobil */}
 <HeroSearchSection />
+
+// Trigger LoginCard dijalankan dari tombol Login/Register di dalam Navbar yang dimuat pada HeroSearchSection
+onAuthSuccess={(loggedInUser) => setUser(loggedInUser)}
