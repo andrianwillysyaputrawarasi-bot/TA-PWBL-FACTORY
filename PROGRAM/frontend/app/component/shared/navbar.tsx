@@ -229,3 +229,21 @@ useEffect(() => {
     <span>{isLoggingOut ? 'Keluar...' : 'Keluar'}</span>
   </button>
 </div>
+
+const handleLogout = async () => {
+  setIsLoggingOut(true);
+  try {
+    const res = await fetch('/api/auth/logout', { method: 'POST' });
+    if (res.ok) {
+      setUser(null);
+      setIsUserMenuOpen(false);
+      setIsMobileMenuOpen(false);
+      router.push('/');
+      router.refresh();
+    }
+  } catch {
+    // Abaikan gangguan jaringan sementara agar state loading tetap pulih
+  } finally {
+    setIsLoggingOut(false);
+  }
+};
