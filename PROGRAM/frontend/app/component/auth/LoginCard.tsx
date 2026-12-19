@@ -180,3 +180,29 @@ export default function LoginCard({
     Lupa kata sandi?
   </button>
 )}
+
+const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+  e.preventDefault();
+  setErrorMessage('');
+  setStatusMessage('');
+
+  const endpoint = authMode === 'login' ? '/api/auth/login' : '/api/auth/register';
+  const payload =
+    authMode === 'login'
+      ? { email: email.trim().toLowerCase(), password }
+      : { name: name.trim(), email: email.trim().toLowerCase(), password };
+
+  setIsLoading(true);
+  try {
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    const data: ApiAuthResponse = await response.json().catch(() => ({}));
+  } catch {
+    setErrorMessage('Tidak dapat terhubung ke server. Coba beberapa saat lagi.');
+  } finally {
+    setIsLoading(false);
+  }
+};
