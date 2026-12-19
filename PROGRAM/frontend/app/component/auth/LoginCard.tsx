@@ -291,3 +291,7 @@ className="h-11 w-full rounded-full border border-slate-200 bg-slate-50 pl-10 pr
     {authMode === 'login' ? 'Register sekarang' : 'Login di sini'}
   </button>
 </p>
+
+aria-label="Tutup jendela login"
+aria-label="Ilustrasi perjalanan TravelGeh"
+aria-label={showPassword ? 'Sembunyikan kata sandi' : 'Lihat kata sandi'}
