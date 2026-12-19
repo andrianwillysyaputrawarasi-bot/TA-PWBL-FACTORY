@@ -268,3 +268,27 @@ useEffect(() => {
 >
   {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
 </button>
+
+{authModalMode &&
+  typeof document !== 'undefined' &&
+  createPortal(
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={
+        authModalMode === 'login' ? 'Masuk ke akun TravelGeh' : 'Daftar akun TravelGeh'
+      }
+      onClick={closeAuthModal}
+      className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-slate-950/55 px-4 py-6 backdrop-blur-[3px]"
+    >
+      <div onClick={(e) => e.stopPropagation()} className="my-auto w-full max-w-[460px]">
+        <LoginCard
+          key={authModalMode}
+          initialMode={authModalMode}
+          onClose={closeAuthModal}
+          onAuthSuccess={(loggedInUser) => setUser(loggedInUser)}
+        />
+      </div>
+    </div>,
+    document.body
+  )}
