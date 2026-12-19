@@ -177,3 +177,31 @@ useEffect(() => {
     Register
   </button>
 </div>
+
+<div ref={userMenuRef} className="relative">
+  <button
+    type="button"
+    onClick={() => setIsUserMenuOpen((prev) => !prev)}
+    className="flex cursor-pointer items-center gap-2 rounded-lg bg-white px-3.5 py-2 text-xs font-bold text-[#0064D2] shadow-sm transition hover:bg-slate-100 sm:text-sm"
+  >
+    <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#0064D2]/10 text-[#0064D2]">
+      <User className="h-3.5 w-3.5" />
+    </span>
+    <span className="max-w-[110px] truncate sm:max-w-[150px]">{user.name}</span>
+    <ChevronDown
+      className={`h-3.5 w-3.5 transition-transform ${isUserMenuOpen ? 'rotate-180' : ''}`}
+    />
+  </button>
+  {isUserMenuOpen && (
+    <div className="absolute right-0 top-12 z-50 w-56 overflow-hidden rounded-2xl border border-slate-200 bg-white text-slate-800 shadow-xl">
+      <div className="border-b border-slate-100 bg-slate-50 px-4 py-3">
+        <p className="truncate text-sm font-bold text-slate-900">{user.name}</p>
+        <p className="truncate text-xs text-slate-500">{user.email}</p>
+        <span className="mt-1.5 inline-block rounded-full bg-blue-100 px-2 py-0.5 text-[10px] font-bold text-[#0064D2]">
+          {user.role === 'ADMIN' ? 'Admin' : 'Member'}
+        </span>
+      </div>
+    </div>
+  )}
+</div>
+
