@@ -170,3 +170,13 @@ export default function LoginCard({
     {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
   </button>
 </div>
+
+{authMode === 'login' && (
+  <button
+    type="button"
+    onClick={() => handleNavigate('/forgot-password')}
+    className="cursor-pointer text-xs font-semibold text-[#0094F0] hover:underline"
+  >
+    Lupa kata sandi?
+  </button>
+)}
