@@ -32,3 +32,7 @@ const handleSelectCar = (car: (typeof POPULAR_CARS)[number]) => {
 <section className="mx-auto max-w-6xl px-4 pb-16 pt-2 sm:px-6">
   {/* Konten Utama */}
 </section>
+
+useEffect(() => {
+  setAuthMode(initialMode);
+}, [initialMode]);
