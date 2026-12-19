@@ -83,3 +83,27 @@ const RENTAL_KEYWORDS = [
   'agya',
   'xpander',
 ];
+
+const [searchQuery, setSearchQuery] = useState('');
+
+const navigateTo = (path: string) => {
+  setIsUserMenuOpen(false);
+  setIsMobileMenuOpen(false);
+  router.push(path);
+};
+
+const handleSearch = (e: FormEvent<HTMLFormElement>) => {
+  e.preventDefault();
+  const trimmed = searchQuery.trim();
+  if (!trimmed) {
+    navigateTo('/bus/search');
+    return;
+  }
+
+  const lower = trimmed.toLowerCase();
+  const isRentalQuery = RENTAL_KEYWORDS.some((keyword) => lower.includes(keyword));
+  const params = new URLSearchParams({ q: trimmed });
+  navigateTo(
+    isRentalQuery ? `/rental/search?${params.toString()}` : `/bus/search?${params.toString()}`
+  );
+};
