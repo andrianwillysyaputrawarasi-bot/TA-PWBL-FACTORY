@@ -220,3 +220,23 @@ if (!response.ok) {
   );
   return;
 }
+
+{errorMessage && (
+  <div
+    role="alert"
+    className="mb-4 flex items-start gap-2.5 rounded-2xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700"
+  >
+    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-500" />
+    <span>{errorMessage}</span>
+  </div>
+)}
+
+{statusMessage && (
+  <div
+    role="status"
+    className="mb-4 flex items-start gap-2.5 rounded-2xl border border-sky-200 bg-sky-50 px-3.5 py-2.5 text-xs font-medium text-sky-800"
+  >
+    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#0094F0]" />
+    <span>{statusMessage}</span>
+  </div>
+)}
