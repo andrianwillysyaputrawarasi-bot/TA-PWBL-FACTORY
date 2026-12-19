@@ -255,3 +255,11 @@ if (!response.ok) {
     <span>{authMode === 'login' ? 'Masuk' : 'Buat Akun'}</span>
   )}
 </button>
+
+useEffect(() => {
+  return () => {
+    if (redirectTimerRef.current) {
+      clearTimeout(redirectTimerRef.current);
+    }
+  };
+}, []);
