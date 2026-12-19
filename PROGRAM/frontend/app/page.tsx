@@ -18,3 +18,13 @@ export default function HomePage() {
 
 // Trigger LoginCard dijalankan dari tombol Login/Register di dalam Navbar yang dimuat pada HeroSearchSection
 onAuthSuccess={(loggedInUser) => setUser(loggedInUser)}
+
+const handleSelectCar = (car: (typeof POPULAR_CARS)[number]) => {
+  const params = new URLSearchParams({
+    serviceType: "LEPAS_KUNCI",
+    pickupLocation: car.pickup,
+    startDate: "2026-12-18",
+    endDate: "2026-12-20",
+  });
+  router.push(`/rental/search?${params.toString()}`);
+};
