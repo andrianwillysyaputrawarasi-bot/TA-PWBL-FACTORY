@@ -279,3 +279,15 @@ className="h-11 w-full rounded-full border border-slate-200 bg-slate-50 pl-10 pr
 {/* Area Konten Card: Form Login & Register */}
 {/* Tab Login / Register */}
 {/* Form Email & Kata Sandi */}
+
+
+<p className="mt-5 text-center text-xs font-medium text-slate-500">
+  {authMode === 'login' ? 'Belum punya akun?' : 'Sudah punya akun?'}{' '}
+  <button
+    type="button"
+    onClick={() => switchMode(authMode === 'login' ? 'register' : 'login')}
+    className="cursor-pointer font-bold text-[#0094F0] hover:underline"
+  >
+    {authMode === 'login' ? 'Register sekarang' : 'Login di sini'}
+  </button>
+</p>
