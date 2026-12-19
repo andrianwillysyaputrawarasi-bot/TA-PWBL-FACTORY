@@ -40,3 +40,14 @@ export default function LoginCard({
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
   const [statusMessage, setStatusMessage] = useState('');
+
+  {onClose && (
+  <button
+    type="button"
+    onClick={onClose}
+    aria-label="Tutup jendela login"
+    className="absolute right-3.5 top-3.5 z-20 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-white/85 text-slate-600 shadow-sm backdrop-blur-sm transition hover:bg-white hover:text-slate-900"
+  >
+    <X className="h-4 w-4" />
+  </button>
+)}
