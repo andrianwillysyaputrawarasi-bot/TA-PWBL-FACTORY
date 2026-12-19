@@ -247,3 +247,15 @@ const handleLogout = async () => {
     setIsLoggingOut(false);
   }
 };
+
+useEffect(() => {
+  const handleOutsideClick = (event: MouseEvent) => {
+    const target = event.target as Node;
+    if (userMenuRef.current && !userMenuRef.current.contains(target)) {
+      setIsUserMenuOpen(false);
+    }
+  };
+
+  document.addEventListener('mousedown', handleOutsideClick);
+  return () => document.removeEventListener('mousedown', handleOutsideClick);
+}, []);
