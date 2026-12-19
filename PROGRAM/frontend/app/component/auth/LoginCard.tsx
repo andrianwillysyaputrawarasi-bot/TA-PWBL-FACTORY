@@ -70,3 +70,18 @@ export default function LoginCard({
     <path d="M0,18 Q230,-4 460,18 L460,28 L0,28 Z" fill="#FFFFFF" />
   </svg>
 </div>
+
+<svg
+  viewBox="0 0 150 110"
+  className="h-[92px] w-[124px] shrink-0 sm:h-[100px] sm:w-[136px]"
+  aria-label="Ilustrasi perjalanan TravelGeh"
+>
+  <path d="M8 94 L40 42 L68 94 Z" fill="#B6E1FB" />
+  <path d="M36 94 L66 50 L96 94 Z" fill="#9ED6F7" />
+  <rect x="86" y="8" width="46" height="84" rx="9" fill="#0064D2" />
+  <rect x="91" y="15" width="36" height="66" rx="5" fill="#F8FAFC" />
+  <g transform="translate(36, 18)">
+    <circle cx="38" cy="18" r="7.5" fill="#FED7AA" />
+    <path d="M29 15 C31 8, 45 8, 47 15 Z" fill="#EA580C" />
+  </g>
+</svg>
