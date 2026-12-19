@@ -39,3 +39,12 @@ import TravelGehLogo from '../TravelGehLogo';
     {/* Logo, Search, Menu */}
   </div>
 </div>
+
+<button
+  type="button"
+  onClick={() => navigateTo('/')}
+  aria-label="Beranda TravelGeh"
+  className="flex shrink-0 cursor-pointer items-center text-left"
+>
+  <TravelGehLogo variant="light" size="md" />
+</button>
