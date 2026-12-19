@@ -135,3 +135,28 @@ const [authModalMode, setAuthModalMode] = useState<'login' | 'register' | null>(
 const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
 const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 const userMenuRef = useRef<HTMLDivElement>(null);
+
+useEffect(() => {
+  let isMounted = true;
+
+  const checkSession = async () => {
+    try {
+      const res = await fetch('/api/auth/me', { cache: 'no-store' });
+      if (!res.ok) {
+        if (isMounted) setUser(null);
+        return;
+      }
+      const data = (await res.json()) as { user?: AuthUser | null };
+      if (isMounted) {
+        setUser(data.user ?? null);
+      }
+    } catch {
+      if (isMounted) setUser(null);
+    }
+  };
+
+  checkSession();
+  return () => {
+    isMounted = false;
+  };
+}, [pathname]);
