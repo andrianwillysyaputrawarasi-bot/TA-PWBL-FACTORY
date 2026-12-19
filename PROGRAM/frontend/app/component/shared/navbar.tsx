@@ -125,3 +125,13 @@ const handleSearch = (e: FormEvent<HTMLFormElement>) => {
     Sewa Mobil
   </button>
 </nav>
+
+const router = useRouter();
+const pathname = usePathname();
+
+const [user, setUser] = useState<AuthUser | null>(null);
+const [isLoggingOut, setIsLoggingOut] = useState(false);
+const [authModalMode, setAuthModalMode] = useState<'login' | 'register' | null>(null);
+const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
+const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+const userMenuRef = useRef<HTMLDivElement>(null);
