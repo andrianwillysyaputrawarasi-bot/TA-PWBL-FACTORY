@@ -295,3 +295,12 @@ className="h-11 w-full rounded-full border border-slate-200 bg-slate-50 pl-10 pr
 aria-label="Tutup jendela login"
 aria-label="Ilustrasi perjalanan TravelGeh"
 aria-label={showPassword ? 'Sembunyikan kata sandi' : 'Lihat kata sandi'}
+
+redirectTimerRef.current = setTimeout(() => {
+  if (onClose) {
+    onClose();
+  } else {
+    router.push('/');
+  }
+  router.refresh();
+}, 650);
