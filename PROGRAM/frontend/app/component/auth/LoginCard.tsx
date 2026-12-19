@@ -147,3 +147,26 @@ export default function LoginCard({
     />
   </div>
 </div>
+
+<div className="relative">
+  <Lock className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+  <input
+    id="auth-password"
+    type={showPassword ? 'text' : 'password'}
+    autoComplete={authMode === 'login' ? 'current-password' : 'new-password'}
+    value={password}
+    onChange={(e) => setPassword(e.target.value)}
+    placeholder={authMode === 'register' ? 'Minimal 8 karakter' : '••••••••'}
+    required
+    minLength={authMode === 'register' ? 8 : undefined}
+    className="h-11 w-full rounded-full border border-slate-200 bg-slate-50 pl-10 pr-11 text-sm text-slate-900 placeholder-slate-400 transition focus:border-[#0094F0] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0094F0]/20"
+  />
+  <button
+    type="button"
+    onClick={() => setShowPassword((prev) => !prev)}
+    aria-label={showPassword ? 'Sembunyikan kata sandi' : 'Lihat kata sandi'}
+    className="absolute right-3.5 top-1/2 -translate-y-1/2 cursor-pointer text-slate-400 hover:text-slate-700"
+  >
+    {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+  </button>
+</div>
