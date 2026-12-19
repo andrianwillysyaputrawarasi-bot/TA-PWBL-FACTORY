@@ -69,3 +69,17 @@ import TravelGehLogo from '../TravelGehLogo';
     className="w-full bg-transparent text-xs font-medium text-slate-700 placeholder-slate-400 focus:outline-none"
   />
 </form>
+
+const RENTAL_KEYWORDS = [
+  'mobil',
+  'sewa',
+  'rental',
+  'lepas kunci',
+  'avanza',
+  'innova',
+  'brio',
+  'sigra',
+  'calya',
+  'agya',
+  'xpander',
+];
