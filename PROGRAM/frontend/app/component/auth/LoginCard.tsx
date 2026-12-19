@@ -106,3 +106,25 @@ export default function LoginCard({
     Register
   </button>
 </div>
+
+{authMode === 'register' && (
+  <div className="grid gap-1.5">
+    <label htmlFor="auth-name" className="text-xs font-bold text-slate-700">
+      Nama Lengkap
+    </label>
+    <div className="relative">
+      <User className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+      <input
+        id="auth-name"
+        type="text"
+        autoComplete="name"
+        value={name}
+        onChange={(e) => setName(e.target.value)}
+        placeholder="Nama lengkap Anda"
+        required
+        minLength={2}
+        className="h-11 w-full rounded-full border border-slate-200 bg-slate-50 pl-10 pr-4 text-sm text-slate-900 placeholder-slate-400 transition focus:border-[#0094F0] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0094F0]/20"
+      />
+    </div>
+  </div>
+)}
