@@ -269,3 +269,6 @@ const switchMode = (nextMode: 'login' | 'register') => {
   setStatusMessage('');
   setAuthMode(nextMode);
 };
+
+
+className="h-11 w-full rounded-full border border-slate-200 bg-slate-50 pl-10 pr-4 text-sm text-slate-900 placeholder-slate-400 transition focus:border-[#0094F0] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0094F0]/20"
