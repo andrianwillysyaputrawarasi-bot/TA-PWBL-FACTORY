@@ -206,3 +206,17 @@ const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     setIsLoading(false);
   }
 };
+
+const messageText = Array.isArray(data.message)
+  ? data.message.join(' ')
+  : data.message;
+
+if (!response.ok) {
+  setErrorMessage(
+    messageText ||
+      (authMode === 'login'
+        ? 'Login gagal. Periksa kembali email dan kata sandi.'
+        : 'Pendaftaran gagal. Periksa kembali data Anda.')
+  );
+  return;
+}
