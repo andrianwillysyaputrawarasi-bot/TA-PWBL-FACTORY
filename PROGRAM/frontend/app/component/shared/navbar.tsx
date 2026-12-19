@@ -160,3 +160,20 @@ useEffect(() => {
     isMounted = false;
   };
 }, [pathname]);
+
+<div className="hidden items-center gap-2.5 sm:flex">
+  <button
+    type="button"
+    onClick={() => openAuthModal('login')}
+    className="cursor-pointer rounded-lg bg-white px-4 py-2 text-xs font-bold text-[#0064D2] shadow-sm transition hover:bg-slate-100 sm:text-sm"
+  >
+    Login
+  </button>
+  <button
+    type="button"
+    onClick={() => openAuthModal('register')}
+    className="cursor-pointer rounded-lg bg-[#0064D2] px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-[#0052ad] sm:text-sm"
+  >
+    Register
+  </button>
+</div>
