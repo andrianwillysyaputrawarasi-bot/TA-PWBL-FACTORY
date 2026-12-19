@@ -205,3 +205,27 @@ useEffect(() => {
   )}
 </div>
 
+<div className="py-1.5">
+  <button
+    type="button"
+    onClick={() => navigateTo('/cek-pesanan')}
+    className="flex w-full cursor-pointer items-center gap-2.5 px-4 py-2 text-left text-xs font-semibold text-slate-700 transition hover:bg-slate-50 hover:text-[#0064D2]"
+  >
+    <Ticket className="h-4 w-4 text-slate-400" />
+    <span>Pesanan Saya</span>
+  </button>
+
+  <button
+    type="button"
+    onClick={handleLogout}
+    disabled={isLoggingOut}
+    className="flex w-full cursor-pointer items-center gap-2.5 px-4 py-2 text-left text-xs font-semibold text-rose-600 transition hover:bg-rose-50 disabled:cursor-not-allowed disabled:opacity-60"
+  >
+    {isLoggingOut ? (
+      <Loader2 className="h-4 w-4 animate-spin" />
+    ) : (
+      <LogOut className="h-4 w-4" />
+    )}
+    <span>{isLoggingOut ? 'Keluar...' : 'Keluar'}</span>
+  </button>
+</div>
