@@ -263,3 +263,9 @@ useEffect(() => {
     }
   };
 }, []);
+
+const switchMode = (nextMode: 'login' | 'register') => {
+  setErrorMessage('');
+  setStatusMessage('');
+  setAuthMode(nextMode);
+};
