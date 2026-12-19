@@ -51,3 +51,22 @@ export default function LoginCard({
     <X className="h-4 w-4" />
   </button>
 )}
+
+<div className="relative overflow-hidden bg-gradient-to-br from-[#DCF7EC] via-[#DFF2FF] to-[#CBE7FF] px-7 pb-9 pt-7 sm:px-8">
+  <div className="relative z-10 flex items-center justify-between gap-3">
+    <div className="max-w-[245px]">
+      <TravelGehLogo size="sm" className="mb-2.5" />
+      <h1 className="text-[22px] font-extrabold leading-[1.22] tracking-tight text-slate-900 sm:text-2xl">
+        {authMode === 'login' ? 'Masuk ke akun TravelGeh' : 'Buat akun TravelGeh baru'}
+      </h1>
+    </div>
+  </div>
+  <svg
+    viewBox="0 0 460 28"
+    preserveAspectRatio="none"
+    className="pointer-events-none absolute bottom-0 left-0 h-7 w-full"
+    aria-hidden="true"
+  >
+    <path d="M0,18 Q230,-4 460,18 L460,28 L0,28 Z" fill="#FFFFFF" />
+  </svg>
+</div>
