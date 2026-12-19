@@ -12,3 +12,6 @@ export default function HomePage() {
     </main>
   );
 }
+
+{/* 1. Navbar & Hero Pencarian Bus / Sewa Mobil */}
+<HeroSearchSection />
