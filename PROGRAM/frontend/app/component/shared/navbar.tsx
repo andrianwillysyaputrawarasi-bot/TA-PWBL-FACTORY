@@ -48,3 +48,24 @@ import TravelGehLogo from '../TravelGehLogo';
 >
   <TravelGehLogo variant="light" size="md" />
 </button>
+
+{/* Search Pill Desktop */}
+<form
+  onSubmit={handleSearch}
+  className="hidden w-full max-w-xs items-center gap-2 rounded-full bg-white px-4 py-2 text-slate-700 shadow-sm md:flex"
+>
+  <button
+    type="submit"
+    aria-label="Cari rute bus atau mobil"
+    className="cursor-pointer text-slate-400 transition hover:text-[#0064D2]"
+  >
+    <Search className="h-4 w-4" />
+  </button>
+  <input
+    type="text"
+    value={searchQuery}
+    onChange={(e) => setSearchQuery(e.target.value)}
+    placeholder="Cari rute bus atau mobil..."
+    className="w-full bg-transparent text-xs font-medium text-slate-700 placeholder-slate-400 focus:outline-none"
+  />
+</form>
