@@ -1,0 +1,301 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ==================== ENUMS ====================
+
+enum Role {
+  CUSTOMER
+  OPERATOR
+  ADMIN
+}
+
+enum OAuthProvider {
+  GOOGLE
+  FACEBOOK
+  APPLE
+}
+
+enum BusClass {
+  EKONOMI
+  BISNIS
+  EKSEKUTIF
+  SLEEPER
+}
+
+enum BookingStatus {
+  PENDING_PAYMENT
+  CONFIRMED
+  CANCELLED
+  EXPIRED
+  COMPLETED
+}
+
+enum PaymentStatus {
+  UNPAID
+  PAID
+  FAILED
+  EXPIRED
+  REFUNDED
+}
+
+enum RentalServiceType {
+  LEPAS_KUNCI
+  DENGAN_SOPIR
+}
+
+enum DocumentVerificationStatus {
+  NOT_REQUIRED
+  PENDING_REVIEW
+  APPROVED
+  REJECTED
+}
+
+enum ReportCategory {
+  LAPORAN_BUS
+  LAPORAN_RENTAL
+  MANIFEST_PENUMPANG
+  ARSIP_KEUANGAN
+}
+
+// ==================== MODELS ====================
+
+model User {
+  id           String   @id @default(uuid())
+  fullName     String
+  email        String   @unique
+  phone        String?  @unique // Opsional agar register email & login OAuth tidak gagal
+  passwordHash String? // Opsional untuk akun yang mendaftar lewat Google/Apple/Facebook
+  role         Role     @default(CUSTOMER)
+  ktpUrl       String? // Disimpan untuk kebutuhan sewa mobil lepas kunci
+  simAUrl      String?
+  isVerified   Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  oauthAccounts OAuthAccount[]
+  resetTokens   PasswordResetToken[]
+  seatLocks     SeatLock[]
+  busBookings   BusBooking[]
+  carBookings   CarBooking[]
+  reports       ReportArchive[]
+}
+
+
+
+model OAuthAccount {
+  id                String        @id @default(uuid())
+  userId            String
+  provider          OAuthProvider
+  providerAccountId String
+  createdAt         DateTime      @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@unique([userId, provider])
+}
+
+model PasswordResetToken {
+  id        String    @id @default(uuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+// -------------------- MODUL BUS & TRAVEL --------------------
+
+model Bus {
+  id           String   @id @default(uuid())
+  operatorName String // Contoh: PO Damri, Puspa Jaya, Travel Lampung Jaya
+  plateNumber  String   @unique
+  busClass     BusClass @default(EKSEKUTIF)
+  totalSeats   Int // Contoh: 32, 40, atau 12 (untuk Travel Hiace)
+  seatLayout   String   @default("2-2") // Contoh: "2-2", "2-1", "1-1"
+  facilities   String[] // Contoh: ["AC", "Toilet", "USB Charger", "Snack"]
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  schedules BusSchedule[]
+}
+
+model Route {
+  id             String   @id @default(uuid())
+  originCity     String // Contoh: "Bandar Lampung"
+  originPoint    String // Contoh: "Terminal Rajabasa"
+  destCity       String // Contoh: "Jakarta" atau "Palembang"
+  destPoint      String // Contoh: "Terminal Kampung Rambutan"
+  boardingPoints String[] // Titik jemput: ["Rajabasa", "Kalianda", "Pelabuhan Bakauheni"]
+  droppingPoints String[] // Titik turun: ["Merak", "Kebon Jeruk", "Kampung Rambutan"]
+  distanceKm     Int?
+  estDurationMin Int? // Estimasi durasi dalam menit
+  createdAt      DateTime @default(now())
+  schedules BusSchedule[]
+
+  @@unique([originCity, originPoint, destCity, destPoint])
+  
+}
+
+model BusSchedule {
+  id            String   @id @default(uuid())
+  busId         String
+  routeId       String
+  departureTime DateTime
+  arrivalTime   DateTime
+  price         Decimal  @db.Decimal(12, 2)
+  status        String   @default("SCHEDULED") // SCHEDULED, DEPARTED, CANCELLED
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  seatLocks   SeatLock[]
+  bookings    BusBooking[]
+  bookedSeats BusBookingSeat[]
+
+  bus   Bus   @relation(fields: [busId], references: [id])
+  route Route @relation(fields: [routeId], references: [id])
+
+  @@index([departureTime])
+  @@index([routeId, departureTime])
+}
+
+model SeatLock {
+  id         String   @id @default(uuid())
+  scheduleId String
+  seatNumber String // Contoh: "1A", "1B", "4D"
+  userId     String
+  expiresAt  DateTime // Waktu kedaluwarsa lock (misal +15 menit)
+  createdAt  DateTime @default(now())
+
+  schedule BusSchedule @relation(fields: [scheduleId], references: [id], onDelete: Cascade)
+  user     User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // Mencegah 2 user mengunci kursi yang sama di jadwal yang sama
+  @@unique([scheduleId, seatNumber])
+  @@index([expiresAt])
+}
+
+model BusBooking {
+  id            String        @id @default(uuid())
+  bookingCode   String        @unique // Contoh: "LMP-BUS-20261214-8821"
+  userId        String
+  scheduleId    String
+  boardingPoint String
+  droppingPoint String
+  totalAmount   Decimal       @db.Decimal(12, 2)
+  status        BookingStatus @default(PENDING_PAYMENT)
+  qrCodeData    String? // Payload unik untuk validasi e-ticket
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  seats    BusBookingSeat[]
+  payment  Payment?
+
+  user     User        @relation(fields: [userId], references: [id])
+  schedule BusSchedule @relation(fields: [scheduleId], references: [id])
+}
+
+model BusBookingSeat {
+  id             String  @id @default(uuid())
+  bookingId      String
+  scheduleId     String
+  seatNumber     String
+  passengerName  String
+  passengerPhone String?
+  passengerIdNum String? // NIK / No. Identitas penumpang
+
+  booking  BusBooking  @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  schedule BusSchedule @relation(fields: [scheduleId], references: [id])
+
+  // Proteksi keras di level PostgreSQL agar 1 kursi tidak pernah terjual ganda
+  @@unique([scheduleId, seatNumber])
+}
+
+
+model Car {
+  id              String   @id @default(uuid())
+  brand           String // Contoh: "Toyota", "Honda", "Daihatsu"
+  model           String // Contoh: "Avanza Veloz", "Innova Zenix", "Brio"
+  year            Int
+  plateNumber     String   @unique
+  transmission    String // "MATIC" atau "MANUAL"
+  seatCapacity    Int
+  priceSelfDrive  Decimal  @db.Decimal(12, 2) // Tarif lepas kunci / hari
+  priceWithDriver Decimal  @db.Decimal(12, 2) // Tarif dengan sopir / hari
+  imageUrl        String?
+  isAvailable     Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  bookings CarBooking[]
+}
+
+
+model CarBooking {
+  id                 String                     @id @default(uuid())
+  bookingCode        String                     @unique // Contoh: "LMP-CAR-20261214-4410"
+  userId             String
+  carId              String
+  serviceType        RentalServiceType
+  pickupLocation     String // Contoh: "Bandara Radin Inten II", "Stasiun Tanjungkarang"
+  dropoffLocation    String
+  startDate          DateTime
+  endDate            DateTime
+  totalDays          Int
+  totalAmount        Decimal                    @db.Decimal(12, 2)
+  ktpSnapshotUrl     String?
+  simASnapshotUrl    String?
+  verificationStatus DocumentVerificationStatus @default(NOT_REQUIRED)
+  adminNotes         String?
+  status             BookingStatus              @default(PENDING_PAYMENT)
+  createdAt          DateTime                   @default(now())
+  updatedAt          DateTime                   @updatedAt
+  payment Payment?
+
+  user User @relation(fields: [userId], references: [id])
+  car  Car  @relation(fields: [carId], references: [id])
+
+  @@index([carId, startDate, endDate])
+}
+
+
+
+model Payment {
+  id            String        @id @default(uuid())
+  externalId    String        @unique // ID transaksi dari Midtrans / Xendit
+  busBookingId  String?       @unique
+  carBookingId  String?       @unique
+  amount        Decimal       @db.Decimal(12, 2)
+  paymentMethod String? // Contoh: "QRIS", "BCA_VA", "MANDIRI_VA"
+  paymentUrl    String?
+  status        PaymentStatus @default(UNPAID)
+  paidAt        DateTime?
+  expiresAt     DateTime
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  busBooking BusBooking? @relation(fields: [busBookingId], references: [id])
+  carBooking CarBooking? @relation(fields: [carBookingId], references: [id])
+}
+model ReportArchive {
+  id            String         @id @default(uuid())
+  title         String 
+  category      ReportCategory
+  fileFormat    String 
+  fileName      String 
+  relativePath  String 
+  periodStart   DateTime
+  periodEnd     DateTime
+  generatedById String
+  createdAt     DateTime       @default(now())
+
+  generatedBy User @relation(fields: [generatedById], references: [id])
+
+  @@index([category, createdAt])
+}
