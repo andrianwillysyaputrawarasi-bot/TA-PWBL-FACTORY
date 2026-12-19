@@ -292,3 +292,32 @@ useEffect(() => {
     </div>,
     document.body
   )}
+
+  const openAuthModal = (mode: 'login' | 'register') => {
+  setIsUserMenuOpen(false);
+  setIsMobileMenuOpen(false);
+  setAuthModalMode(mode);
+};
+
+const closeAuthModal = () => {
+  setAuthModalMode(null);
+};
+
+useEffect(() => {
+  if (!authModalMode) return;
+
+  const handleKeyDown = (event: KeyboardEvent) => {
+    if (event.key === 'Escape') {
+      setAuthModalMode(null);
+    }
+  };
+
+  const previousOverflow = document.body.style.overflow;
+  document.body.style.overflow = 'hidden';
+  document.addEventListener('keydown', handleKeyDown);
+
+  return () => {
+    document.body.style.overflow = previousOverflow;
+    document.removeEventListener('keydown', handleKeyDown);
+  };
+}, [authModalMode]);
