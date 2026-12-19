@@ -259,3 +259,12 @@ useEffect(() => {
   document.addEventListener('mousedown', handleOutsideClick);
   return () => document.removeEventListener('mousedown', handleOutsideClick);
 }, []);
+
+<button
+  type="button"
+  onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+  aria-label={isMobileMenuOpen ? 'Tutup menu' : 'Buka menu'}
+  className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg bg-white/15 text-white transition hover:bg-white/25 xl:hidden"
+>
+  {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+</button>
