@@ -85,3 +85,24 @@ export default function LoginCard({
     <path d="M29 15 C31 8, 45 8, 47 15 Z" fill="#EA580C" />
   </g>
 </svg>
+
+<div className="mb-5 grid grid-cols-2 gap-1 rounded-full bg-slate-100 p-1 text-xs font-bold">
+  <button
+    type="button"
+    onClick={() => switchMode('login')}
+    className={`cursor-pointer rounded-full py-2 transition ${
+      authMode === 'login' ? 'bg-white text-[#0064D2] shadow-sm' : 'text-slate-500 hover:text-slate-700'
+    }`}
+  >
+    Login
+  </button>
+  <button
+    type="button"
+    onClick={() => switchMode('register')}
+    className={`cursor-pointer rounded-full py-2 transition ${
+      authMode === 'register' ? 'bg-white text-[#0064D2] shadow-sm' : 'text-slate-500 hover:text-slate-700'
+    }`}
+  >
+    Register
+  </button>
+</div>
