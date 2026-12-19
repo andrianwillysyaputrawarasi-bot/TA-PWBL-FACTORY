@@ -107,3 +107,21 @@ const handleSearch = (e: FormEvent<HTMLFormElement>) => {
     isRentalQuery ? `/rental/search?${params.toString()}` : `/bus/search?${params.toString()}`
   );
 };
+
+{/* Menu Navigasi Desktop */}
+<nav className="hidden items-center gap-6 text-sm font-semibold text-white/95 xl:flex">
+  <button
+    type="button"
+    onClick={() => navigateTo('/bus/search')}
+    className="cursor-pointer transition hover:text-yellow-300"
+  >
+    Tiket Bus
+  </button>
+  <button
+    type="button"
+    onClick={() => navigateTo('/rental/search')}
+    className="cursor-pointer transition hover:text-yellow-300"
+  >
+    Sewa Mobil
+  </button>
+</nav>
