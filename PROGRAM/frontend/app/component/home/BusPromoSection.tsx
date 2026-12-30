@@ -71,5 +71,10 @@ export default function BusPromoSection() {
   const router = useRouter();
   const [selectedCategory, setSelectedCategory] = useState<BusCategory>('Bus Reguler');
   const filteredRoutes = BUS_PROMO_DATA.filter((item) => item.category === selectedCategory);
-
-
+ const handleSelectCard = (item: BusPromoCard) => {
+    const params = new URLSearchParams({
+      origin: item.originParam, destination: item.destinationParam,
+      date: item.date, passengers: '1', class: item.category,
+    });
+    router.push(`/bus/search?${params.toString()}`);
+  };
