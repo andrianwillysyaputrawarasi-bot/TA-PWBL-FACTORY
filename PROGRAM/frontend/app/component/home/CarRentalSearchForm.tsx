@@ -22,3 +22,8 @@ return (
           Lepas Kunci
           <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-800">Wajib KTP & SIM A</span>
         </label>
+        <label className="flex cursor-pointer items-center gap-2 font-medium">
+          <input type="radio" name="serviceType" checked={serviceType === 'DENGAN_SOPIR'} onChange={() => setServiceType('DENGAN_SOPIR')} className="h-4 w-4 accent-[#0064D2]" />
+          Dengan Sopir
+        </label>
+      </div>
