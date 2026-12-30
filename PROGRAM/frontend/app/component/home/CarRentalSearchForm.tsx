@@ -37,4 +37,8 @@ return (
             <option value="Pelabuhan Bakauheni">Pelabuhan Bakauheni</option>
           </select>
         </div>
+        <div className="rounded-xl border border-slate-200 bg-slate-50/80 px-4 py-2.5 lg:col-span-2">
+          <label className="block text-[11px] font-medium text-slate-400">Mulai Sewa</label>
+          <input type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} className="w-full bg-transparent text-sm font-bold text-slate-800 focus:outline-none" required />
+        </div>
 
