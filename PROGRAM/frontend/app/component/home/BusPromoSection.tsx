@@ -59,5 +59,12 @@ const BUS_PROMO_DATA: BusPromoCard[] = [
     originalPrice: 'IDR 460.000', promoPrice: 'IDR 415.000', promoLabel: 'Year-End Promo',
     imageUrl: 'https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=800&q=80', date: '2026-12-16',
   },
+{
+    id: 'pts-kotabumi-1', category: 'Bus Patas', origin: 'Bandar Lampung', originParam: 'Bandar Lampung (Rajabasa)',
+    destination: 'Kotabumi', destinationParam: 'Terminal Kotabumi', operator: 'Trans Lampung Patas', rating: '4,3/5',
+    originalPrice: 'IDR 65.000', promoPrice: 'IDR 50.000', promoLabel: 'Year-End Promo',
+    imageUrl: 'https://images.unsplash.com/photo-1557223562-6c77ef16210f?auto=format&fit=crop&w=800&q=80', date: '2026-12-16',
+  },
+];
 
 
