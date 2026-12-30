@@ -51,4 +51,13 @@ export default function CarRentalPromoSection() {
     const params = new URLSearchParams({ serviceType: car.serviceParam, pickupLocation: car.pickupParam, startDate: '2026-12-16', endDate: '2026-12-18' });
     router.push(`/rental/search?${params.toString()}`);
   };
+return (
+    <section className="mx-auto max-w-6xl px-4 pb-16 pt-8 sm:px-6">
+      <h2 className="text-xl font-extrabold text-slate-900 sm:text-2xl">Sewa Mobil Terhemat di Destinasi Terbaik</h2>
+      <div className="mt-4 flex flex-wrap items-center gap-2.5">
+        {PICKUP_AREAS.map((area) => {
+          const isActive = selectedArea === area;
+          return (<button key={area} type="button" onClick={() => setSelectedArea(area)} className={`cursor-pointer rounded-full border px-4 py-1.5 text-xs font-semibold transition sm:text-sm ${isActive ? 'border-[#0064D2] bg-[#EBF4FF] text-[#0064D2]' : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50'}`}>{area}</button>);
+        })}
+      </div>
 
