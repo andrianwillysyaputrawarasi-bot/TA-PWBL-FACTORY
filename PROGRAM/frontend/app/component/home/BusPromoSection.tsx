@@ -47,5 +47,11 @@ const BUS_PROMO_DATA: BusPromoCard[] = [
     originalPrice: 'IDR 490.000', promoPrice: 'IDR 445.000', promoLabel: 'Year-End Promo',
     imageUrl: 'https://images.unsplash.com/photo-1494515843206-f3117d3f51b7?auto=format&fit=crop&w=800&q=80', date: '2026-12-16',
   },
+{
+    id: 'eks-jkt-1', category: 'Bus Eksekutif', origin: 'Bandar Lampung', originParam: 'Bandar Lampung (Rajabasa)',
+    destination: 'Jakarta', destinationParam: 'Jakarta (Pulo Gebang)', operator: 'Puspa Jaya Eksekutif', rating: '4,7/5',
+    originalPrice: 'IDR 340.000', promoPrice: 'IDR 295.000', promoLabel: 'Year-End Promo',
+    imageUrl: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=80', date: '2026-12-16',
+  },
 
 
