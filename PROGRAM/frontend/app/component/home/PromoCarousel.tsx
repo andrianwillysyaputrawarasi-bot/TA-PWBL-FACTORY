@@ -18,4 +18,7 @@ const PROMO_LIST: PromoItem[] = [
          promoCode: 'RAJABASA75', gradient: 'from-[#0B3B60] via-[#0F5288] to-[#2B7BB9]', 
          targetUrl: '/bus/search?origin=Bandar+Lampung+(Rajabasa)&destination=Jakarta+(Kp.+Rambutan)'
          },
+ { id: 'promo-rental', badge: 'SEWA MOBIL LAMPUNG', category: 'CAR', title: 'Rental Lepas Kunci & Sopir', subtitle: 'Potongan langsung hingga', discountMain: 'Rp 150', discountUnit: 'rb', 
+    promoCode: 'JALANLAMPUNG', gradient: 'from-[#103778] via-[#1B5299] to-[#3B82F6]', targetUrl: '/rental/search' 
+        },   
     
