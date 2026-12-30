@@ -67,4 +67,9 @@ const BUS_PROMO_DATA: BusPromoCard[] = [
   },
 ];
 
+export default function BusPromoSection() {
+  const router = useRouter();
+  const [selectedCategory, setSelectedCategory] = useState<BusCategory>('Bus Reguler');
+  const filteredRoutes = BUS_PROMO_DATA.filter((item) => item.category === selectedCategory);
+
 
