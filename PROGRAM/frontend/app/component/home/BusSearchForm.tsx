@@ -40,3 +40,9 @@ const handleSwapLocation = () => {
           <input type="radio" name="tripType" checked={tripType === 'one-way'} onChange={() => setTripType('one-way')} className="h-4 w-4 accent-[#0064D2]" />
           Sekali Jalan
         </label>
+        <label className="flex cursor-pointer items-center gap-2 font-medium">
+          <input type="radio" name="tripType" checked={tripType === 'round-trip'} onChange={() => setTripType('round-trip')} className="h-4 w-4 accent-[#0064D2]" />
+          Pulang-Pergi
+          <span className="rounded bg-red-500 px-1.5 py-0.5 text-[10px] font-bold text-white">Hemat</span>
+        </label>
+
