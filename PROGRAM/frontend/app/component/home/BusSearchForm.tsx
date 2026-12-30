@@ -4,5 +4,6 @@ import { useRouter } from 'next/navigation';
 import { ArrowLeftRight, Users, ChevronDown, X, Tag } from 'lucide-react';
 
 export default function BusSearchForm() {
-  const router = useRouter();
+const router = useRouter();
 const [tripType, setTripType] = useState<'one-way' | 'round-trip'>('one-way');
+const [origin, setOrigin] = useState('Bandar Lampung (Rajabasa)');
