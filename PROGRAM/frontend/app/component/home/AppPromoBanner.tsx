@@ -61,3 +61,12 @@ return (
               <div className="absolute -right-2.5 h-12 w-5 rounded-r-xl bg-[#0064D2]" />
               <div className="flex flex-col items-center"><div className="flex items-center gap-3 text-xs font-black text-slate-800"><span>^</span><span>^</span></div><div className="mt-1 h-3 w-3 rounded-full bg-orange-600/80" /></div>
             </div>
+<div className="absolute bottom-1 right-2 z-20 flex h-8 w-10 items-center justify-center rounded-xl bg-rose-500 text-white shadow-md"><Car className="h-4 w-4" /></div>
+            <Sparkles className="absolute right-1 top-1 h-4 w-4 text-amber-500" />
+            <div className="absolute bottom-1 left-3 flex h-7 w-7 rotate-12 items-center justify-center rounded-lg bg-emerald-500 text-white shadow"><Smartphone className="h-3.5 w-3.5" /></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
