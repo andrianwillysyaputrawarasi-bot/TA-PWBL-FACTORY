@@ -20,3 +20,5 @@ interface BusPromoCard {
   imageUrl: string;
   date: string;
 }
+
+const BUS_CATEGORIES: BusCategory[] = ['Bus Reguler', 'Bus Eksekutif', 'Bus Sleeper', 'Bus Patas'];
