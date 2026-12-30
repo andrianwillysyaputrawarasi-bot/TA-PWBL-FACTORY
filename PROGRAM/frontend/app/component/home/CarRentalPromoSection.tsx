@@ -43,4 +43,12 @@ const CAR_PROMO_DATA: CarPromoCard[] = [
     { id: 'bakauheni-calya', area: 'Bakauheni', pickupParam: 'Pelabuhan Bakauheni', serviceLabel: 'Lepas Kunci', serviceParam: 'LEPAS_KUNCI', name: 'Toyota New Calya', seats: 7, luggage: 2, transmission: 'Manual', price: 'IDR 299.000', imageUrl: 'https://images.unsplash.com/photo-1590362891991-f776e747a588?auto=format&fit=crop&w=700&q=80' },
   { id: 'kotabumi-avanza', area: 'Kotabumi', pickupParam: 'Kotabumi (Lampung Utara)', serviceLabel: 'Lepas Kunci', serviceParam: 'LEPAS_KUNCI', name: 'Toyota Avanza', seats: 7, luggage: 3, transmission: 'Manual', price: 'IDR 325.000', imageUrl: 'https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=700&q=80' },
 ];
+export default function CarRentalPromoSection() {
+  const router = useRouter();
+  const [selectedArea, setSelectedArea] = useState<PickupArea>('Bandar Lampung');
+  const filteredCars = CAR_PROMO_DATA.filter((car) => car.area === selectedArea);
+  const handleSelectCar = (car: CarPromoCard) => {
+    const params = new URLSearchParams({ serviceType: car.serviceParam, pickupLocation: car.pickupParam, startDate: '2026-12-16', endDate: '2026-12-18' });
+    router.push(`/rental/search?${params.toString()}`);
+  };
 
