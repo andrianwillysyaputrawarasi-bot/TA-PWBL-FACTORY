@@ -70,3 +70,23 @@ return (
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[10px] font-extrabold tracking-wide text-[#0064D2] shadow-sm"><Ticket className="h-3 w-3" /> {promo.badge}</span>
                 <span className="rounded bg-black/25 px-2 py-0.5 text-[10px] font-semibold text-white/90">Kode: {promo.promoCode}</span>
               </div>
+    <div className="relative z-10 mt-2">
+                <h3 className="text-base font-extrabold leading-tight sm:text-lg">{promo.title}</h3>
+                <p className="mt-0.5 text-xs text-white/85">{promo.subtitle}</p>
+                <div className="mt-1.5 flex items-baseline gap-1">
+                  <span className="text-3xl font-black tracking-tight sm:text-4xl">{promo.discountMain}</span>
+                  <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-emerald-400 text-xs font-extrabold text-slate-950">{promo.discountUnit}</span>
+                </div>
+              </div>
+              <div className="relative z-10 flex items-center justify-between text-[10px] text-white/75">
+                <span>*S&K berlaku</span>
+                <span className="font-bold text-white group-hover:underline">Pakai Promo →</span>
+              </div>
+            </div>
+          ))}
+        </div>
+        {canScrollRight && (<button type="button" onClick={() => handleSlide('right')} aria-label="Geser promo ke kanan" className="absolute -right-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 shadow-lg transition hover:scale-105 hover:text-[#0064D2] sm:-right-4"><ArrowRight className="h-4 w-4" /></button>)}
+      </div>
+    </section>
+  );
+}
