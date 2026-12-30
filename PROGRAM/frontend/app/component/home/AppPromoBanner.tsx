@@ -17,3 +17,8 @@ return (
               <button type="button" onClick={() => router.push("/promo")} className="flex cursor-pointer items-center gap-2 rounded-lg bg-black px-3.5 py-1.5 text-left text-white shadow-sm transition hover:bg-neutral-800">
                 <span className="text-base leading-none"></span><div><span className="block text-[8px] leading-none text-white/80">Download on the</span><span className="text-xs font-bold leading-tight">App Store</span></div>
               </button>
+<button type="button" onClick={() => router.push("/promo")} className="flex cursor-pointer items-center gap-2 rounded-lg bg-black px-3.5 py-1.5 text-left text-white shadow-sm transition hover:bg-neutral-800">
+                <span className="text-xs font-bold leading-none text-emerald-400">▶</span><div><span className="block text-[8px] uppercase leading-none text-white/80">Get it on</span><span className="text-xs font-bold leading-tight">Google Play</span></div>
+              </button>
+            </div>
+          </div>
