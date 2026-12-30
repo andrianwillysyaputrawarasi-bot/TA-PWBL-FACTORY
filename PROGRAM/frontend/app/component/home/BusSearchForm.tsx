@@ -11,3 +11,4 @@ const [destination, setDestination] = useState('Jakarta (Kp. Rambutan)');
 const [departureDate, setDepartureDate] = useState('2026-12-16');
 const [returnDate, setReturnDate] = useState('2026-12-17');
 const [passengers, setPassengers] = useState(1);
+const [busClass, setBusClass] = useState('Eksekutif');
