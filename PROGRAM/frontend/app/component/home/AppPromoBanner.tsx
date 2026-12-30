@@ -13,3 +13,7 @@ return (
               <span className="pointer-events-none absolute -bottom-2 left-0 hidden h-2 w-2.5 rounded-bl-full bg-[#004494] md:block" />
               <p className="text-sm font-medium tracking-tight sm:text-lg md:text-xl"><span className="font-black">Hemat s.d. IDR 2jt</span> <span className="font-normal text-white/95">untuk transaksi pertama</span></p>
             </div>
+<div className="mt-3.5 flex flex-wrap items-center justify-center gap-2.5 md:justify-start">
+              <button type="button" onClick={() => router.push("/promo")} className="flex cursor-pointer items-center gap-2 rounded-lg bg-black px-3.5 py-1.5 text-left text-white shadow-sm transition hover:bg-neutral-800">
+                <span className="text-base leading-none"></span><div><span className="block text-[8px] leading-none text-white/80">Download on the</span><span className="text-xs font-bold leading-tight">App Store</span></div>
+              </button>
