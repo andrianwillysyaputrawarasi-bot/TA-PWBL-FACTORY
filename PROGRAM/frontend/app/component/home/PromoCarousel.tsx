@@ -9,4 +9,13 @@ interface PromoItem {
   discountUnit: string; promoCode: string; gradient: string; targetUrl: string;
 }
 const PROMO_LIST: PromoItem[] = [
-  { id: 'promo-1212', badge: 'GEBYAR AKHIR TAHUN', category: 'ALL', title: 'Promo Spesial LampungTrans', subtitle: 'Diskon hingga + instant cashback', discountMain: '50', discountUnit: '%', promoCode: 'LAMPUNG50', gradient: 'from-[#0047AB] via-[#0064D2] to-[#1E88E5]', targetUrl: '/bus/search' },
+  { id: 'promo-1212', badge: 'GEBYAR AKHIR TAHUN', category: 'ALL', title: 'Promo Spesial LampungTrans', subtitle: 'Diskon hingga + instant cashback', 
+    discountMain: '50', discountUnit: '%', promoCode: 'LAMPUNG50', 
+    gradient: 'from-[#0047AB] via-[#0064D2] to-[#1E88E5]', targetUrl: '/bus/search' },
+
+    { id: 'promo-bus-jkt', badge: 'PO DAMRI & PUSPA JAYA', category: 'BUS', title: 
+        'Promo Bus Lampung – Jakarta', subtitle: 'Cashback hingga', discountMain: 'Rp 75', discountUnit: 'rb',
+         promoCode: 'RAJABASA75', gradient: 'from-[#0B3B60] via-[#0F5288] to-[#2B7BB9]', 
+         targetUrl: '/bus/search?origin=Bandar+Lampung+(Rajabasa)&destination=Jakarta+(Kp.+Rambutan)'
+         },
+    
