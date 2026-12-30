@@ -8,3 +8,4 @@ interface CarPromoCard {
   serviceParam: 'LEPAS_KUNCI' | 'DENGAN_SOPIR'; name: string; seats: number; luggage: number;
   transmission: 'Manual' | 'Otomatis'; price: string; imageUrl: string;
 }
+const PICKUP_AREAS: PickupArea[] = ['Bandar Lampung', 'Bandara Radin Inten II', 'Metro', 'Pringsewu', 'Kalianda', 'Bakauheni', 'Kotabumi'];
