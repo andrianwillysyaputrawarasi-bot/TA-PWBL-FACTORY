@@ -64,3 +64,7 @@ const handleSwapLocation = () => {
             <input type="text" value={origin} onChange={(e) => setOrigin(e.target.value)} placeholder="Kota atau Terminal Asal" className="w-full bg-transparent text-sm font-bold text-slate-800 focus:outline-none" required />
           </div>
 
+<button type="button" onClick={handleSwapLocation} title="Tukar lokasi asal dan tujuan" className="absolute left-1/2 top-1/2 z-10 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white text-[#0064D2] shadow-sm transition hover:bg-blue-50">
+            <ArrowLeftRight className="h-3.5 w-3.5" />
+          </button>
+
