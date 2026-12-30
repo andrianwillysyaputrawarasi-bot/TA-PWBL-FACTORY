@@ -59,3 +59,14 @@ return (
       </div>
       <div className="relative">
         {canScrollLeft && (<button type="button" onClick={() => handleSlide('left')} aria-label="Geser promo ke kiri" className="absolute -left-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 shadow-lg transition hover:scale-105 hover:text-[#0064D2] sm:-left-4"><ArrowLeft className="h-4 w-4" /></button>)}
+    <div ref={sliderRef} onScroll={checkScrollButtons} className="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth py-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {PROMO_LIST.map((promo) => (
+            <div key={promo.id} onClick={() => router.push(promo.targetUrl)} className={`group relative flex h-44 w-[85%] shrink-0 cursor-pointer snap-start flex-col justify-between overflow-hidden rounded-2xl bg-gradient-to-r ${promo.gradient} p-5 text-white shadow-md transition-transform duration-300 hover:-translate-y-1 hover:shadow-xl sm:w-[360px]`}>
+              <div className="pointer-events-none absolute -right-8 -top-8 h-36 w-36 rounded-full bg-white/10 blur-md transition-transform duration-500 group-hover:scale-125" />
+              <div className="pointer-events-none absolute bottom-3 right-4 opacity-20 transition-transform duration-300 group-hover:scale-110">
+                {promo.category === 'BUS' ? <Bus className="h-20 w-20" /> : promo.category === 'CAR' ? <Car className="h-20 w-20" /> : <Sparkles className="h-20 w-20" />}
+              </div>
+              <div className="relative z-10 flex items-center justify-between">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[10px] font-extrabold tracking-wide text-[#0064D2] shadow-sm"><Ticket className="h-3 w-3" /> {promo.badge}</span>
+                <span className="rounded bg-black/25 px-2 py-0.5 text-[10px] font-semibold text-white/90">Kode: {promo.promoCode}</span>
+              </div>
