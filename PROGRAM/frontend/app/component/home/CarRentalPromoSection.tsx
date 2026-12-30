@@ -37,4 +37,7 @@ const CAR_PROMO_DATA: CarPromoCard[] = [
     { id: 'pringsewu-sigra', area: 'Pringsewu', pickupParam: 'Pringsewu', serviceLabel: 'Lepas Kunci', serviceParam: 'LEPAS_KUNCI', 
     name: 'Daihatsu Sigra', seats: 7, luggage: 2, transmission: 'Manual', price: 'IDR 265.000', 
     imageUrl: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=700&q=80' },
+    { id: 'kalianda-xpander', area: 'Kalianda', pickupParam: 'Kalianda (Lampung Selatan)', serviceLabel: 'Lepas Kunci', 
+    serviceParam: 'LEPAS_KUNCI', name: 'Mitsubishi Xpander', seats: 7, luggage: 3, transmission: 'Otomatis', 
+    price: 'IDR 400.000', imageUrl: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=700&q=80' },
     
