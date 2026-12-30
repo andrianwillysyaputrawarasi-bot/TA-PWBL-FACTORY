@@ -35,5 +35,11 @@ const BUS_PROMO_DATA: BusPromoCard[] = [
     originalPrice: 'IDR 220.000', promoPrice: 'IDR 185.000', promoLabel: 'Year-End Promo',
     imageUrl: 'https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=800&q=80', date: '2026-12-16',
   },
+{
+    id: 'lmp-bdg-pahala', category: 'Bus Reguler', origin: 'Bandar Lampung', originParam: 'Bandar Lampung (Rajabasa)',
+    destination: 'Bandung', destinationParam: 'Bandung (Leuwi Panjang)', operator: 'Pahala Kencana', rating: '4,4/5',
+    originalPrice: 'IDR 350.000', promoPrice: 'IDR 310.000', promoLabel: 'Year-End Promo',
+    imageUrl: 'https://images.unsplash.com/photo-1557223562-6c77ef16210f?auto=format&fit=crop&w=800&q=80', date: '2026-12-16',
+  },
 
 
