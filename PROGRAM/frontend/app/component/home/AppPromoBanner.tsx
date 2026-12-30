@@ -57,3 +57,7 @@ return (
 <div className="relative hidden h-28 w-44 shrink-0 items-center justify-center lg:flex">
             <div className="absolute right-2 top-1 h-24 w-24 rounded-full bg-sky-200/60 blur-md" />
             <div className="absolute left-1 top-2 flex h-8 w-8 -rotate-12 items-center justify-center rounded-xl bg-[#0064D2] text-white shadow-md"><Bus className="h-4 w-4" /></div>
+<div className="relative z-10 flex h-20 w-20 items-center justify-center rounded-full border-4 border-white bg-gradient-to-b from-yellow-300 to-amber-400 shadow-lg">
+              <div className="absolute -right-2.5 h-12 w-5 rounded-r-xl bg-[#0064D2]" />
+              <div className="flex flex-col items-center"><div className="flex items-center gap-3 text-xs font-black text-slate-800"><span>^</span><span>^</span></div><div className="mt-1 h-3 w-3 rounded-full bg-orange-600/80" /></div>
+            </div>
