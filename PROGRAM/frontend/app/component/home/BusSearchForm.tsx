@@ -77,3 +77,13 @@ const handleSwapLocation = () => {
           <input type="date" value={departureDate} onChange={(e) => setDepartureDate(e.target.value)} className="w-full bg-transparent text-sm font-bold text-slate-800 focus:outline-none" required />
         </div>
 
+<div className={`relative rounded-xl border px-4 py-2.5 lg:col-span-3 ${tripType === 'round-trip' ? 'border-slate-200 bg-slate-50/80' : 'border-slate-100 bg-slate-50/40 opacity-65'}`}>
+          <label className="block text-[11px] font-medium text-slate-400">Pulang <span className="text-emerald-600">• Lebih hemat!</span></label>
+          <div className="flex items-center justify-between">
+            <input type="date" value={returnDate} disabled={tripType === 'one-way'} onChange={(e) => { setTripType('round-trip'); setReturnDate(e.target.value); }} className="w-full bg-transparent text-sm font-bold text-slate-800 focus:outline-none disabled:cursor-not-allowed" />
+            {tripType === 'round-trip' && (
+              <button type="button" onClick={() => setTripType('one-way')} className="ml-1 cursor-pointer rounded-full bg-slate-200 p-0.5 text-slate-500 hover:bg-slate-300"><X className="h-3 w-3" /></button>
+            )}
+          </div>
+        </div>
+
