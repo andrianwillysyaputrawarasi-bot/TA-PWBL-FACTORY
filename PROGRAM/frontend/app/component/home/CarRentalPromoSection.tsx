@@ -8,7 +8,8 @@ interface CarPromoCard {
   serviceParam: 'LEPAS_KUNCI' | 'DENGAN_SOPIR'; name: string; seats: number; luggage: number;
   transmission: 'Manual' | 'Otomatis'; price: string; imageUrl: string;
 }
-const PICKUP_AREAS: PickupArea[] = ['Bandar Lampung', 'Bandara Radin Inten II', 'Metro', 'Pringsewu', 'Kalianda', 'Bakauheni', 'Kotabumi'];
+const PICKUP_AREAS: PickupArea[] = ['Bandar Lampung', 'Bandara Radin Inten II', 'Metro', 'Pringsewu', 'Kalianda', 
+    'Bakauheni', 'Kotabumi'];
 const CAR_PROMO_DATA: CarPromoCard[] = [
   { id: 'bdl-sigra', area: 'Bandar Lampung', pickupParam: 'Area Kota Bandar Lampung', 
     serviceLabel: 'Lepas Kunci', serviceParam: 'LEPAS_KUNCI', name: 'Daihatsu Sigra', 

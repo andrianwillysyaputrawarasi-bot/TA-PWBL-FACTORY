@@ -23,13 +23,14 @@ return (
             </div>
           </div>
 <div className="z-10 flex shrink-0 flex-col items-center rounded-xl border-[3px] border-[#0064D2] bg-white p-2 shadow-md">
-            <svg viewBox="0 0 100 100" className="h-20 w-20 text-slate-900 sm:h-24 sm:w-24" aria-label="QR Code Download Aplikasi LampungTrans">
+<svg viewBox="0 0 100 100" className="h-20 w-20 text-slate-900 sm:h-24 sm:w-24" 
+aria-label="QR Code Download Aplikasi LampungTrans">
 <rect x="6" y="6" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="6" />
-              <rect x="14" y="14" width="10" height="10" fill="currentColor" />
+<rect x="14" y="14" width="10" height="10" fill="currentColor" />
 <rect x="68" y="6" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="6" />
-              <rect x="76" y="14" width="10" height="10" fill="currentColor" />
+<rect x="76" y="14" width="10" height="10" fill="currentColor" />
 <rect x="6" y="68" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="6" />
-              <rect x="14" y="76" width="10" height="10" fill="currentColor" />
+<rect x="14" y="76" width="10" height="10" fill="currentColor" />
 <rect x="40" y="8" width="6" height="6" fill="currentColor" />
               <rect x="52" y="8" width="8" height="6" fill="currentColor" />
               <rect x="44" y="20" width="6" height="10" fill="currentColor" />
