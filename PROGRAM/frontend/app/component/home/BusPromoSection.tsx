@@ -53,5 +53,11 @@ const BUS_PROMO_DATA: BusPromoCard[] = [
     originalPrice: 'IDR 340.000', promoPrice: 'IDR 295.000', promoLabel: 'Year-End Promo',
     imageUrl: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=80', date: '2026-12-16',
   },
+{
+    id: 'slp-jkt-1', category: 'Bus Sleeper', origin: 'Bandar Lampung', originParam: 'Bandar Lampung (Rajabasa)',
+    destination: 'Jakarta', destinationParam: 'Jakarta (Kp. Rambutan)', operator: 'DAMRI Royal Sleeper', rating: '4,8/5',
+    originalPrice: 'IDR 460.000', promoPrice: 'IDR 415.000', promoLabel: 'Year-End Promo',
+    imageUrl: 'https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=800&q=80', date: '2026-12-16',
+  },
 
 
