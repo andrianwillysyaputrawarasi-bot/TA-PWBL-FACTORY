@@ -34,4 +34,7 @@ const CAR_PROMO_DATA: CarPromoCard[] = [
     { id: 'metro-brio', area: 'Metro', pickupParam: 'Kota Metro', serviceLabel: 'Lepas Kunci', 
     serviceParam: 'LEPAS_KUNCI', name: 'Honda Brio RS', seats: 5, luggage: 2, transmission: 'Otomatis', 
     price: 'IDR 285.000', imageUrl: 'https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=700&q=80' },
+    { id: 'pringsewu-sigra', area: 'Pringsewu', pickupParam: 'Pringsewu', serviceLabel: 'Lepas Kunci', serviceParam: 'LEPAS_KUNCI', 
+    name: 'Daihatsu Sigra', seats: 7, luggage: 2, transmission: 'Manual', price: 'IDR 265.000', 
+    imageUrl: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=700&q=80' },
     
