@@ -40,3 +40,15 @@ return (
               <rect x="54" y="40" width="8" height="6" fill="currentColor" />
               <rect x="68" y="42" width="6" height="10" fill="currentColor" />
               <rect x="82" y="40" width="10" height="6" fill="currentColor" />
+<rect x="10" y="54" width="8" height="6" fill="currentColor" />
+              <rect x="38" y="54" width="6" height="8" fill="currentColor" />
+              <rect x="50" y="52" width="10" height="10" fill="currentColor" />
+              <rect x="76" y="54" width="8" height="6" fill="currentColor" />
+              <rect x="42" y="68" width="6" height="10" fill="currentColor" />
+              <rect x="54" y="72" width="10" height="6" fill="currentColor" />
+              <rect x="70" y="68" width="8" height="8" fill="currentColor" />
+              <rect x="84" y="72" width="8" height="10" fill="currentColor" />
+              <rect x="40" y="86" width="12" height="6" fill="currentColor" />
+              <rect x="60" y="84" width="8" height="8" fill="currentColor" />
+              <rect x="76" y="86" width="16" height="6" fill="currentColor" />
+            </svg>
