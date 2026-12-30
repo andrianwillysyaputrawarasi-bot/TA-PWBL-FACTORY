@@ -7,3 +7,4 @@ export default function BusSearchForm() {
 const router = useRouter();
 const [tripType, setTripType] = useState<'one-way' | 'round-trip'>('one-way');
 const [origin, setOrigin] = useState('Bandar Lampung (Rajabasa)');
+const [destination, setDestination] = useState('Jakarta (Kp. Rambutan)');
