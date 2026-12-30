@@ -90,3 +90,4 @@ return (
     </section>
   );
 }
+// Navigasi geser horizontal untuk daftar promo
