@@ -86,4 +86,8 @@ const handleSwapLocation = () => {
             )}
           </div>
         </div>
+<div className="lg:col-span-2">
+          <button type="submit" className="h-full w-full cursor-pointer rounded-xl bg-[#0064D2] px-5 py-4 text-sm font-bold text-white shadow-md shadow-blue-600/20 transition hover:bg-[#0052ad]">Cari Tiket</button>
+        </div>
+      </div>
 
