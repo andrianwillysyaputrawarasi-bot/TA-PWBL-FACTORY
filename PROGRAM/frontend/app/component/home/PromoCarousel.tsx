@@ -21,4 +21,6 @@ const PROMO_LIST: PromoItem[] = [
  { id: 'promo-rental', badge: 'SEWA MOBIL LAMPUNG', category: 'CAR', title: 'Rental Lepas Kunci & Sopir', subtitle: 'Potongan langsung hingga', discountMain: 'Rp 150', discountUnit: 'rb', 
     promoCode: 'JALANLAMPUNG', gradient: 'from-[#103778] via-[#1B5299] to-[#3B82F6]', targetUrl: '/rental/search' 
         },   
-    
+ { id: 'promo-bakauheni', badge: 'LINTAS SUMATERA – JAWA', category: 'BUS', title: 'Hemat Tiket Eksekutif', subtitle: 'Diskon tiket berangkat dari Bakauheni', discountMain: 'Rp 50', discountUnit: 'rb', 
+    promoCode: 'BAKAU50', gradient: 'from-[#0F294A] via-[#1D4E89] to-[#00A8E8]', targetUrl: '/bus/search' 
+        },   
