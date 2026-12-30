@@ -18,3 +18,7 @@ const CAR_PROMO_DATA: CarPromoCard[] = [
     serviceLabel: 'Lepas Kunci', serviceParam: 'LEPAS_KUNCI', name: 'Toyota New Calya', 
     seats: 7, luggage: 2, transmission: 'Manual', price: 'IDR 299.000', 
     imageUrl: 'https://images.unsplash.com/photo-1590362891991-f776e747a588?auto=format&fit=crop&w=700&q=80' },
+    { id: 'bdl-agya', area: 'Bandar Lampung', pickupParam: 'Stasiun Tanjungkarang', serviceLabel: 'Lepas Kunci', 
+    serviceParam: 'LEPAS_KUNCI', name: 'Toyota Agya', seats: 5, luggage: 2, transmission: 'Otomatis', 
+    price: 'IDR 300.000', imageUrl: 'https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=700&q=80' },
+    
