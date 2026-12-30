@@ -32,3 +32,11 @@ const handleSwapLocation = () => {
     }
     router.push(`/bus/search?${params.toString()}`);
   };
+
+  return (
+    <form onSubmit={handleSearch}>
+      <div className="mb-4 flex flex-wrap items-center gap-6 text-sm text-slate-700">
+        <label className="flex cursor-pointer items-center gap-2 font-medium">
+          <input type="radio" name="tripType" checked={tripType === 'one-way'} onChange={() => setTripType('one-way')} className="h-4 w-4 accent-[#0064D2]" />
+          Sekali Jalan
+        </label>
