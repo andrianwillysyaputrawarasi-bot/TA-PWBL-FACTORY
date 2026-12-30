@@ -52,3 +52,5 @@ return (
               <rect x="60" y="84" width="8" height="8" fill="currentColor" />
               <rect x="76" y="86" width="16" height="6" fill="currentColor" />
             </svg>
+<span className="mt-1 text-[10px] font-bold text-slate-600">Scan buat download</span>
+          </div>
