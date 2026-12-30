@@ -29,4 +29,11 @@ const BUS_PROMO_DATA: BusPromoCard[] = [
     originalPrice: 'IDR 285.000', promoPrice: 'IDR 235.000', promoLabel: 'Year-End Promo',
     imageUrl: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=80', date: '2026-12-16',
   },
+  {
+    id: 'lmp-plm-puspa', category: 'Bus Reguler', origin: 'Bandar Lampung', originParam: 'Bandar Lampung (Rajabasa)',
+    destination: 'Palembang', destinationParam: 'Palembang (Alang-Alang Lebar)', operator: 'Puspa Jaya', rating: '4,6/5',
+    originalPrice: 'IDR 220.000', promoPrice: 'IDR 185.000', promoLabel: 'Year-End Promo',
+    imageUrl: 'https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=800&q=80', date: '2026-12-16',
+  },
+
 
