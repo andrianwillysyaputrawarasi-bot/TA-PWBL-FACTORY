@@ -9,3 +9,8 @@ export default function CarRentalSearchForm() {
   const [pickupLocation, setPickupLocation] = useState('Bandara Radin Inten II (Branti)');
   const [startDate, setStartDate] = useState('2026-12-16');
   const [endDate, setEndDate] = useState('2026-12-18');
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    const params = new URLSearchParams({ serviceType, pickupLocation, startDate, endDate });
+    router.push(`/rental/search?${params.toString()}`);
+  };
