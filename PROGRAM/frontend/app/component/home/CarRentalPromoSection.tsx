@@ -21,4 +21,7 @@ const CAR_PROMO_DATA: CarPromoCard[] = [
     { id: 'bdl-agya', area: 'Bandar Lampung', pickupParam: 'Stasiun Tanjungkarang', serviceLabel: 'Lepas Kunci', 
     serviceParam: 'LEPAS_KUNCI', name: 'Toyota Agya', seats: 5, luggage: 2, transmission: 'Otomatis', 
     price: 'IDR 300.000', imageUrl: 'https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=700&q=80' },
-    
+    { id: 'bdl-avanza', area: 'Bandar Lampung', pickupParam: 'Area Kota Bandar Lampung', 
+    serviceLabel: 'Lepas Kunci', serviceParam: 'LEPAS_KUNCI', name: 'Toyota Avanza Veloz', 
+    seats: 7, luggage: 3, transmission: 'Otomatis', price: 'IDR 350.000', 
+    imageUrl: 'https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=700&q=80' },
