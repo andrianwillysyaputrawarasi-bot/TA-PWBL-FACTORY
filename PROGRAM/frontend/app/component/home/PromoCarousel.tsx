@@ -24,3 +24,5 @@ const PROMO_LIST: PromoItem[] = [
  { id: 'promo-bakauheni', badge: 'LINTAS SUMATERA – JAWA', category: 'BUS', title: 'Hemat Tiket Eksekutif', subtitle: 'Diskon tiket berangkat dari Bakauheni', discountMain: 'Rp 50', discountUnit: 'rb', 
     promoCode: 'BAKAU50', gradient: 'from-[#0F294A] via-[#1D4E89] to-[#00A8E8]', targetUrl: '/bus/search' 
         },   
+{ id: 'promo-weekend', badge: 'WEEKEND DEALS', category: 'CAR', title: 'Sewa Mobil Akhir Pekan', subtitle: 'Gratis 12 jam untuk sewa 2 hari', discountMain: '25', discountUnit: '%', promoCode: 'WEEKENDLMP', gradient: 'from-[#064E3B] via-[#047857] to-[#10B981]', targetUrl: '/rental/search' },
+];
