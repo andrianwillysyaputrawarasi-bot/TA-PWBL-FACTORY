@@ -26,3 +26,9 @@ const PROMO_LIST: PromoItem[] = [
         },   
 { id: 'promo-weekend', badge: 'WEEKEND DEALS', category: 'CAR', title: 'Sewa Mobil Akhir Pekan', subtitle: 'Gratis 12 jam untuk sewa 2 hari', discountMain: '25', discountUnit: '%', promoCode: 'WEEKENDLMP', gradient: 'from-[#064E3B] via-[#047857] to-[#10B981]', targetUrl: '/rental/search' },
 ];
+
+export default function PromoCarousel() {
+  const router = useRouter();
+  const sliderRef = useRef<HTMLDivElement>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
