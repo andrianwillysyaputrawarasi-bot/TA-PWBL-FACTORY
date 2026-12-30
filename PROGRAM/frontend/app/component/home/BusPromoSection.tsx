@@ -78,3 +78,13 @@ export default function BusPromoSection() {
     });
     router.push(`/bus/search?${params.toString()}`);
   };
+
+  return (
+    <section className="mx-auto max-w-6xl px-4 pb-8 pt-8 sm:px-6">
+      <h2 className="text-xl font-extrabold text-slate-900 sm:text-2xl">Jalan-jalan hemat naik bus</h2>
+      <div className="mt-4 flex flex-wrap items-center gap-2.5">
+        {BUS_CATEGORIES.map((category) => {
+          const isActive = selectedCategory === category;
+          return (<button key={category} type="button" onClick={() => setSelectedCategory(category)} className={`cursor-pointer rounded-full border px-4 py-1.5 text-xs font-semibold transition sm:text-sm ${isActive ? 'border-[#0064D2] bg-[#EBF4FF] text-[#0064D2]' : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50'}`}>{category}</button>);
+        })}
+      </div>
