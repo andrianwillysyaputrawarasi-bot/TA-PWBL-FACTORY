@@ -28,3 +28,5 @@ return (
               <rect x="14" y="14" width="10" height="10" fill="currentColor" />
 <rect x="68" y="6" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="6" />
               <rect x="76" y="14" width="10" height="10" fill="currentColor" />
+<rect x="6" y="68" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="6" />
+              <rect x="14" y="76" width="10" height="10" fill="currentColor" />
