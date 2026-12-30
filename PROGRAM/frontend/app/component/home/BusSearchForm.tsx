@@ -67,4 +67,9 @@ const handleSwapLocation = () => {
 <button type="button" onClick={handleSwapLocation} title="Tukar lokasi asal dan tujuan" className="absolute left-1/2 top-1/2 z-10 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white text-[#0064D2] shadow-sm transition hover:bg-blue-50">
             <ArrowLeftRight className="h-3.5 w-3.5" />
           </button>
+<div className="rounded-xl border border-slate-200 bg-slate-50/80 px-4 py-2.5 transition focus-within:border-[#0064D2] focus-within:bg-white sm:pl-6">
+            <label className="block text-[11px] font-medium text-slate-400">Ke</label>
+            <input type="text" value={destination} onChange={(e) => setDestination(e.target.value)} placeholder="Mau ke mana?" className="w-full bg-transparent text-sm font-bold text-slate-800 focus:outline-none" required />
+          </div>
+        </div>
 
