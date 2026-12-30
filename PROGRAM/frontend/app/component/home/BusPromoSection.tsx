@@ -41,5 +41,11 @@ const BUS_PROMO_DATA: BusPromoCard[] = [
     originalPrice: 'IDR 350.000', promoPrice: 'IDR 310.000', promoLabel: 'Year-End Promo',
     imageUrl: 'https://images.unsplash.com/photo-1557223562-6c77ef16210f?auto=format&fit=crop&w=800&q=80', date: '2026-12-16',
   },
+{
+    id: 'bkh-jogja-damri', category: 'Bus Reguler', origin: 'Bakauheni', originParam: 'Pelabuhan Bakauheni',
+    destination: 'Yogyakarta', destinationParam: 'Yogyakarta (Giwangan)', operator: 'DAMRI', rating: '4,5/5',
+    originalPrice: 'IDR 490.000', promoPrice: 'IDR 445.000', promoLabel: 'Year-End Promo',
+    imageUrl: 'https://images.unsplash.com/photo-1494515843206-f3117d3f51b7?auto=format&fit=crop&w=800&q=80', date: '2026-12-16',
+  },
 
 
