@@ -44,3 +44,9 @@ export default function PromoCarousel() {
     window.addEventListener('resize', checkScrollButtons);
     return () => window.removeEventListener('resize', checkScrollButtons);
   }, []);
+
+  const handleSlide = (direction: 'left' | 'right') => {
+    const el = sliderRef.current;
+    if (!el) return;
+    el.scrollBy({ left: direction === 'left' ? -380 : 380, behavior: 'smooth' });
+  };
