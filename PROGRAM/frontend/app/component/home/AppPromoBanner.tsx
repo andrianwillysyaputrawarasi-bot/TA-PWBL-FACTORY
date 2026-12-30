@@ -30,3 +30,7 @@ return (
               <rect x="76" y="14" width="10" height="10" fill="currentColor" />
 <rect x="6" y="68" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="6" />
               <rect x="14" y="76" width="10" height="10" fill="currentColor" />
+<rect x="40" y="8" width="6" height="6" fill="currentColor" />
+              <rect x="52" y="8" width="8" height="6" fill="currentColor" />
+              <rect x="44" y="20" width="6" height="10" fill="currentColor" />
+              <rect x="56" y="22" width="6" height="6" fill="currentColor" />
