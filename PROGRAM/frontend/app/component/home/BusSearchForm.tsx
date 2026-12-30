@@ -46,3 +46,15 @@ const handleSwapLocation = () => {
           <span className="rounded bg-red-500 px-1.5 py-0.5 text-[10px] font-bold text-white">Hemat</span>
         </label>
 
+<div className="flex items-center gap-2 border-l border-slate-200 pl-4 text-slate-600">
+          <Users className="h-4 w-4 text-slate-500" />
+          <select value={`${passengers}-${busClass}`} onChange={(e) => { const [pax, cls] = e.target.value.split('-'); setPassengers(Number(pax)); setBusClass(cls); }} className="cursor-pointer bg-transparent font-medium text-slate-800 focus:outline-none">
+            <option value="1-Eksekutif">1 Penumpang, Eksekutif</option>
+            <option value="2-Eksekutif">2 Penumpang, Eksekutif</option>
+            <option value="1-Bisnis">1 Penumpang, Bisnis</option>
+            <option value="1-Sleeper">1 Penumpang, Sleeper Bus</option>
+          </select>
+          <ChevronDown className="h-4 w-4 text-slate-400" />
+        </div>
+      </div>
+
