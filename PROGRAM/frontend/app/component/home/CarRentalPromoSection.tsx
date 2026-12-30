@@ -67,4 +67,18 @@ return (
               <span className="absolute left-2.5 top-2.5 z-10 rounded-md bg-[#DCEBFE] px-2.5 py-1 text-xs font-bold text-[#0064D2]">{car.serviceLabel}</span>
               <img src={car.imageUrl} alt={car.name} className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" />
             </div>
+<div className="flex flex-1 flex-col justify-between p-4">
+              <div>
+                <h3 className="text-base font-extrabold text-slate-900">{car.name}</h3>
+                <div className="mt-2 flex items-center gap-3 text-xs font-medium text-slate-500">
+                  <span className="flex items-center gap-1"><Users className="h-3.5 w-3.5 text-slate-400" />{car.seats}</span>
+                  <span className="flex items-center gap-1"><Briefcase className="h-3.5 w-3.5 text-slate-400" />{car.luggage}</span>
+                </div>
+                <div className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-slate-500"><Settings2 className="h-3.5 w-3.5 text-slate-400" /><span>{car.transmission}</span></div>
+              </div>
+              <div className="mt-3"><p className="text-xs text-slate-500">Mulai dari</p><p className="text-base font-extrabold text-[#D93829]">{car.price}</p></div>
+            </div>
+          </div>
+        ))}
+      </div>
 
