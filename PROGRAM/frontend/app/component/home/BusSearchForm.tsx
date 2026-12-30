@@ -5,3 +5,4 @@ import { ArrowLeftRight, Users, ChevronDown, X, Tag } from 'lucide-react';
 
 export default function BusSearchForm() {
   const router = useRouter();
+const [tripType, setTripType] = useState<'one-way' | 'round-trip'>('one-way');
