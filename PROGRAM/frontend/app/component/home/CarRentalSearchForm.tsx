@@ -27,3 +27,14 @@ return (
           Dengan Sopir
         </label>
       </div>
+      <div className="grid grid-cols-1 items-center gap-2 lg:grid-cols-12">
+        <div className="rounded-xl border border-slate-200 bg-slate-50/80 px-4 py-2.5 lg:col-span-5">
+          <label className="block text-[11px] font-medium text-slate-400">Lokasi Pengambilan Unit</label>
+          <select value={pickupLocation} onChange={(e) => setPickupLocation(e.target.value)} className="w-full bg-transparent text-sm font-bold text-slate-800 focus:outline-none">
+            <option value="Bandara Radin Inten II (Branti)">Bandara Radin Inten II (Branti)</option>
+            <option value="Stasiun Tanjungkarang">Stasiun Tanjungkarang</option>
+            <option value="Area Kota Bandar Lampung">Area Kota Bandar Lampung</option>
+            <option value="Pelabuhan Bakauheni">Pelabuhan Bakauheni</option>
+          </select>
+        </div>
+
