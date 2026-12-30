@@ -97,3 +97,20 @@ export default function BusPromoSection() {
               <div className="absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-lg bg-white/95 text-[#0064D2] shadow-sm"><Bus className="h-4 w-4" /></div>
               <div className="absolute bottom-0 right-0 rounded-tl-xl bg-[#E84C3D] px-3 py-1 text-xs font-bold text-white shadow">{item.promoLabel}</div>
             </div>
+    <div className="flex flex-1 flex-col justify-between p-4">
+              <div>
+                <h3 className="text-sm font-extrabold text-slate-900 sm:text-[15px]">{item.origin} <span className="mx-0.5 text-slate-500">→</span> {item.destination}</h3>
+                <p className="mt-1 text-xs font-medium text-slate-500">{item.operator}</p>
+                <div className="mt-1.5 flex items-center gap-1 text-xs font-semibold text-slate-600"><Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" /><span>{item.rating}</span></div>
+              </div>
+              <div className="mt-6">
+                <p className="text-xs font-medium text-slate-400 line-through">{item.originalPrice}</p>
+                <p className="text-base font-extrabold text-[#D93829]">{item.promoPrice}</p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
