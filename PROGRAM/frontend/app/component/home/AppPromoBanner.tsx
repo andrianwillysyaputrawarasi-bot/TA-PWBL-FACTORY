@@ -34,3 +34,9 @@ return (
               <rect x="52" y="8" width="8" height="6" fill="currentColor" />
               <rect x="44" y="20" width="6" height="10" fill="currentColor" />
               <rect x="56" y="22" width="6" height="6" fill="currentColor" />
+<rect x="8" y="42" width="10" height="6" fill="currentColor" />
+              <rect x="24" y="40" width="6" height="12" fill="currentColor" />
+              <rect x="38" y="38" width="10" height="10" fill="#0064D2" />
+              <rect x="54" y="40" width="8" height="6" fill="currentColor" />
+              <rect x="68" y="42" width="6" height="10" fill="currentColor" />
+              <rect x="82" y="40" width="10" height="6" fill="currentColor" />
