@@ -60,4 +60,11 @@ return (
           return (<button key={area} type="button" onClick={() => setSelectedArea(area)} className={`cursor-pointer rounded-full border px-4 py-1.5 text-xs font-semibold transition sm:text-sm ${isActive ? 'border-[#0064D2] bg-[#EBF4FF] text-[#0064D2]' : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50'}`}>{area}</button>);
         })}
       </div>
+<div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {filteredCars.map((car) => (
+          <div key={car.id} onClick={() => handleSelectCar(car)} className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-md">
+            <div className="relative h-44 w-full overflow-hidden bg-[#EEF2F7]">
+              <span className="absolute left-2.5 top-2.5 z-10 rounded-md bg-[#DCEBFE] px-2.5 py-1 text-xs font-bold text-[#0064D2]">{car.serviceLabel}</span>
+              <img src={car.imageUrl} alt={car.name} className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" />
+            </div>
 
