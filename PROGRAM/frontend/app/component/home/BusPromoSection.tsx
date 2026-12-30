@@ -88,3 +88,12 @@ export default function BusPromoSection() {
           return (<button key={category} type="button" onClick={() => setSelectedCategory(category)} className={`cursor-pointer rounded-full border px-4 py-1.5 text-xs font-semibold transition sm:text-sm ${isActive ? 'border-[#0064D2] bg-[#EBF4FF] text-[#0064D2]' : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50'}`}>{category}</button>);
         })}
       </div>
+    <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {filteredRoutes.map((item) => (
+          <div key={item.id} onClick={() => handleSelectCard(item)} className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-md">
+            <div className="relative h-40 w-full overflow-hidden bg-slate-100">
+              <img src={item.imageUrl} alt={`${item.origin} ke ${item.destination}`} className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" />
+              <div className="absolute left-3 top-3 rounded-md bg-white/95 px-2.5 py-1 text-[11px] font-extrabold tracking-tight text-[#0064D2] shadow-sm">{item.operator}</div>
+              <div className="absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-lg bg-white/95 text-[#0064D2] shadow-sm"><Bus className="h-4 w-4" /></div>
+              <div className="absolute bottom-0 right-0 rounded-tl-xl bg-[#E84C3D] px-3 py-1 text-xs font-bold text-white shadow">{item.promoLabel}</div>
+            </div>
