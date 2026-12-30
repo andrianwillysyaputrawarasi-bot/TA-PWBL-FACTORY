@@ -7,3 +7,9 @@ return (
     <section className="my-4 w-full bg-gradient-to-r from-[#DCEEFF] via-[#E8F4FF] to-[#DCEEFF] py-6 sm:py-8">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="relative flex flex-col items-center justify-between gap-6 rounded-2xl border border-sky-200/90 bg-gradient-to-r from-white via-[#F5FAFF] to-[#D9EEFF] px-5 py-5 shadow-sm md:flex-row md:px-8 md:py-5">
+            <div className="z-10 flex flex-1 flex-col items-center text-center md:items-start md:text-left">
+            <h3 className="text-sm font-extrabold text-slate-800 sm:text-base md:text-lg">Serbu promo dan benefit di aplikasi LampungTrans!</h3>
+            <div className="relative mt-2.5 inline-flex items-center rounded-r-full rounded-tl-xl bg-gradient-to-r from-[#00B4F0] via-[#0095DA] to-[#0064D2] px-5 py-2 text-white shadow-md md:-ml-10 md:pl-10">
+              <span className="pointer-events-none absolute -bottom-2 left-0 hidden h-2 w-2.5 rounded-bl-full bg-[#004494] md:block" />
+              <p className="text-sm font-medium tracking-tight sm:text-lg md:text-xl"><span className="font-black">Hemat s.d. IDR 2jt</span> <span className="font-normal text-white/95">untuk transaksi pertama</span></p>
+            </div>
