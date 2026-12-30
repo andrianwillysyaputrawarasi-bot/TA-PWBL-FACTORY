@@ -70,3 +70,4 @@ return (
     </section>
   );
 }
+{/* SVG QR Code Tajam */}
