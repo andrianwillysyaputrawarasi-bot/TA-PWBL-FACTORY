@@ -72,4 +72,8 @@ const handleSwapLocation = () => {
             <input type="text" value={destination} onChange={(e) => setDestination(e.target.value)} placeholder="Mau ke mana?" className="w-full bg-transparent text-sm font-bold text-slate-800 focus:outline-none" required />
           </div>
         </div>
+<div className="rounded-xl border border-slate-200 bg-slate-50/80 px-4 py-2.5 lg:col-span-2">
+          <label className="block text-[11px] font-medium text-slate-400">Berangkat</label>
+          <input type="date" value={departureDate} onChange={(e) => setDepartureDate(e.target.value)} className="w-full bg-transparent text-sm font-bold text-slate-800 focus:outline-none" required />
+        </div>
 
