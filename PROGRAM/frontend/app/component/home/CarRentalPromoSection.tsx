@@ -40,4 +40,7 @@ const CAR_PROMO_DATA: CarPromoCard[] = [
     { id: 'kalianda-xpander', area: 'Kalianda', pickupParam: 'Kalianda (Lampung Selatan)', serviceLabel: 'Lepas Kunci', 
     serviceParam: 'LEPAS_KUNCI', name: 'Mitsubishi Xpander', seats: 7, luggage: 3, transmission: 'Otomatis', 
     price: 'IDR 400.000', imageUrl: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=700&q=80' },
-    
+    { id: 'bakauheni-calya', area: 'Bakauheni', pickupParam: 'Pelabuhan Bakauheni', serviceLabel: 'Lepas Kunci', serviceParam: 'LEPAS_KUNCI', name: 'Toyota New Calya', seats: 7, luggage: 2, transmission: 'Manual', price: 'IDR 299.000', imageUrl: 'https://images.unsplash.com/photo-1590362891991-f776e747a588?auto=format&fit=crop&w=700&q=80' },
+  { id: 'kotabumi-avanza', area: 'Kotabumi', pickupParam: 'Kotabumi (Lampung Utara)', serviceLabel: 'Lepas Kunci', serviceParam: 'LEPAS_KUNCI', name: 'Toyota Avanza', seats: 7, luggage: 3, transmission: 'Manual', price: 'IDR 325.000', imageUrl: 'https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=700&q=80' },
+];
+
