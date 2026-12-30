@@ -31,4 +31,7 @@ const CAR_PROMO_DATA: CarPromoCard[] = [
     { id: 'branti-innova', area: 'Bandara Radin Inten II', pickupParam: 'Bandara Radin Inten II (Branti)', 
     serviceLabel: 'Dengan Sopir', serviceParam: 'DENGAN_SOPIR', name: 'Kijang Innova Reborn', seats: 7, 
     luggage: 4, transmission: 'Otomatis', price: 'IDR 550.000', imageUrl: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=700&q=80' },
+    { id: 'metro-brio', area: 'Metro', pickupParam: 'Kota Metro', serviceLabel: 'Lepas Kunci', 
+    serviceParam: 'LEPAS_KUNCI', name: 'Honda Brio RS', seats: 5, luggage: 2, transmission: 'Otomatis', 
+    price: 'IDR 285.000', imageUrl: 'https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=700&q=80' },
     
