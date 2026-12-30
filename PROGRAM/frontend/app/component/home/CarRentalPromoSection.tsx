@@ -25,3 +25,10 @@ const CAR_PROMO_DATA: CarPromoCard[] = [
     serviceLabel: 'Lepas Kunci', serviceParam: 'LEPAS_KUNCI', name: 'Toyota Avanza Veloz', 
     seats: 7, luggage: 3, transmission: 'Otomatis', price: 'IDR 350.000', 
     imageUrl: 'https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=700&q=80' },
+    { id: 'branti-avanza', area: 'Bandara Radin Inten II', pickupParam: 'Bandara Radin Inten II (Branti)', 
+    serviceLabel: 'Lepas Kunci', serviceParam: 'LEPAS_KUNCI', name: 'Toyota Avanza G', seats: 7, luggage: 3, 
+    transmission: 'Otomatis', price: 'IDR 350.000', imageUrl: 'https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=700&q=80' },
+    { id: 'branti-innova', area: 'Bandara Radin Inten II', pickupParam: 'Bandara Radin Inten II (Branti)', 
+    serviceLabel: 'Dengan Sopir', serviceParam: 'DENGAN_SOPIR', name: 'Kijang Innova Reborn', seats: 7, 
+    luggage: 4, transmission: 'Otomatis', price: 'IDR 550.000', imageUrl: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=700&q=80' },
+    
