@@ -81,4 +81,10 @@ return (
           </div>
         ))}
       </div>
+<div className="mt-8 flex justify-center">
+        <button type="button" onClick={() => router.push('/rental/search')} className="cursor-pointer rounded-xl bg-[#EBF4FF] px-10 py-3 text-sm font-bold text-[#0064D2] transition hover:bg-[#DCEBFE]">Cek Lokasi Lainnya</button>
+      </div>
+    </section>
+  );
+}
 
