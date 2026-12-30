@@ -49,4 +49,11 @@ return (
           <button type="submit" className="h-full w-full cursor-pointer rounded-xl bg-[#0064D2] px-5 py-4 text-sm font-bold text-white shadow-md shadow-blue-600/20 transition hover:bg-[#0052ad]">Cari Mobil</button>
         </div>
       </div>
+        <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3.5 text-xs text-slate-600">
+        <span className="flex h-5 w-5 items-center justify-center rounded-md bg-blue-100 text-[#0064D2]"><Tag className="h-3.5 w-3.5" /></span>
+        <span>Gratis antar-jemput unit di Bandara Radin Inten II untuk sewa minimal 2 hari. <button type="button" onClick={() => router.push('/promo')} className="cursor-pointer font-semibold text-[#0064D2] hover:underline">Lihat syarat & ketentuan!</button></span>
+      </div>
+    </form>
+  );
+}
 
