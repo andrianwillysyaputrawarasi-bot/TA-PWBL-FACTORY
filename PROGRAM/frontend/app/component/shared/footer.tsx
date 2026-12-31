@@ -92,3 +92,10 @@ export default function Footer() {
                 <li key={other.label}><button type="button" onClick={() => router.push(other.path)} className="cursor-pointer text-left transition hover:text-white hover:underline">{other.label}</button></li>
               ))}
             </ul>
+
+    <div className="border-t border-white/15 bg-[#051F44] py-5 text-center text-xs text-white/80">
+        Copyright © 2026 TravelGeh. All rights reserved.
+      </div>
+    </footer>
+  );
+}
