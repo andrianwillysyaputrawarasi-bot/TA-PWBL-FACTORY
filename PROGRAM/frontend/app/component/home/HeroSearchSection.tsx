@@ -3,6 +3,8 @@
 import { useState } from 'react';
 import { Bus, Car } from 'lucide-react';
 import Navbar from '../shared/navbar';
+import BusSearchForm from './BusSearchForm';
+import CarRentalSearchForm from './CarRentalSearchForm';
 
 type ServiceTab = 'bus' | 'car';
 
@@ -72,7 +74,10 @@ export default function HeroSearchSection() {
           </button>
         </div>
 
-  
+        {/* Kartu Pencarian Utama */}
+        <div className="rounded-2xl bg-white px-5 pb-5 pt-11 shadow-2xl sm:px-7">
+          {activeTab === 'bus' ? <BusSearchForm /> : <CarRentalSearchForm />}
+        </div>
       </div>
     </section>
   );
