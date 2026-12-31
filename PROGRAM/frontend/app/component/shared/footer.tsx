@@ -24,3 +24,14 @@ const PAYMENT_PARTNERS = [
   { label: 'TikTok', badge: 'TT', bg: 'bg-black', path: '/' },
   { label: 'WhatsApp', badge: 'WA', bg: 'bg-[#25D366]', path: '/' },
 ];
+
+const PRODUCT_LINKS = [
+  { label: 'Tiket Bus', path: '/bus/search' },
+  { label: 'Sewa Mobil', path: '/rental/search' },
+  { label: 'Sewa Mobil Lepas Kunci', path: '/rental/search?serviceType=LEPAS_KUNCI' },
+  { label: 'Sewa Mobil Dengan Sopir', path: '/rental/search?serviceType=DENGAN_SOPIR' },
+  { label: 'Bus Lampung – Jakarta', path: '/bus/search?origin=Bandar+Lampung+(Rajabasa)&destination=Jakarta+(Kp.+Rambutan)' },
+  { label: 'Bus Lampung – Palembang', path: '/bus/search?origin=Bandar+Lampung+(Rajabasa)&destination=Palembang+(Alang-Alang+Lebar)' },
+  { label: 'Cek Status Pesanan', path: '/cek-pesanan' },
+  { label: 'Promo & Voucher', path: '/promo' },
+];
