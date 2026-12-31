@@ -45,3 +45,13 @@ export default function ServiceDescriptionSection() {
             </div>
           </div>
         </div>
+
+    <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="order-2 lg:order-1 lg:col-span-7">
+            <h2 className="text-xl font-extrabold text-slate-900 sm:text-2xl">Banjir Promo dan Benefit, Perjalanan Jadi Hemat!</h2>
+            <div className="mt-6 space-y-5">
+              <div><h3 className="text-sm font-extrabold text-slate-800 sm:text-base">Banyak Promo Spesial.</h3></div>
+              <div><h3 className="text-sm font-extrabold text-slate-800 sm:text-base">Jaminan Kursi & Unit Pasti.</h3></div>
+              <div><h3 className="text-sm font-extrabold text-slate-800 sm:text-base">24/7 Customer Care.</h3></div>
+            </div>
+          </div>
