@@ -11,7 +11,7 @@ export default function ServiceDescriptionSection() {
             <svg
               viewBox="0 0 360 320"
               className="h-auto w-full max-w-[320px] sm:max-w-[350px]"
-              aria-label="Ilustrasi Kemudahan Pemesanan LampungTrans"
+              aria-label="Ilustrasi Kemudahan Pemesanan TravelGeh"
             >
               {/* Latar Belakang Awan / Oval Lembut */}
               <rect
@@ -243,7 +243,7 @@ export default function ServiceDescriptionSection() {
                   Banyak Pilihan Cara Pembayaran.
                 </h3>
                 <p className="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                  Saat transaksi di LampungTrans, kamu bisa memilih cara
+                  Saat transaksi di TravelGeh, kamu bisa memilih cara
                   pembayaran sesuai keinginan. Ada pilihan pembayaran via QRIS,
                   Virtual Account (VA), transfer bank. Prosesnya mudah dan simpel!
                 </p>
@@ -303,7 +303,7 @@ export default function ServiceDescriptionSection() {
             <svg
               viewBox="0 0 360 320"
               className="h-auto w-full max-w-[320px] sm:max-w-[350px]"
-              aria-label="Ilustrasi Promo dan Benefit LampungTrans"
+              aria-label="Ilustrasi Promo dan Benefit TravelGeh"
             >
               {/* Latar Belakang Lembut */}
               <rect
