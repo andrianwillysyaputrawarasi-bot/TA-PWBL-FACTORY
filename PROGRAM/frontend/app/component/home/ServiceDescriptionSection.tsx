@@ -55,3 +55,9 @@ export default function ServiceDescriptionSection() {
               <div><h3 className="text-sm font-extrabold text-slate-800 sm:text-base">24/7 Customer Care.</h3></div>
             </div>
           </div>
+
+    <div className="order-1 flex justify-center lg:order-2 lg:col-span-5">
+            <svg viewBox="0 0 360 320" className="h-auto w-full max-w-[320px] sm:max-w-[350px]" aria-label="Ilustrasi Promo dan Benefit LampungTrans">
+              <rect x="28" y="34" width="304" height="252" rx="48" fill="#EBF5FF" />
+              <g transform="translate(88, 52) rotate(-14)"><rect x="0" y="0" width="58" height="34" rx="8" fill="#EF4444" /></g>
+              <g transform="translate(238, 198) rotate(12)"><rect x="0" y="0" width="54" height="32" rx="8" fill="#F43F5E" /></g>
