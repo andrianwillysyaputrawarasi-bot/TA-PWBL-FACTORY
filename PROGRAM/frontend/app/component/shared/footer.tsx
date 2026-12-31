@@ -50,7 +50,7 @@ export default function Footer() {
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
           
-          {/* Kolom 1: Logo */}
+          {/* Kolom 1: Logo & Payment Partners */}
           <div className="lg:col-span-4">
             <button
               type="button"
@@ -60,6 +60,22 @@ export default function Footer() {
             >
               <TravelGehLogo variant="light" size="lg" />
             </button>
+
+            <div className="mt-8">
+              <h3 className="mb-3 text-sm font-bold text-white">Payment Partners</h3>
+              <div className="grid max-w-xs grid-cols-4 gap-2">
+                {PAYMENT_PARTNERS.map((partner) => (
+                  <div
+                    key={partner.name}
+                    className="flex h-9 items-center justify-center rounded-md bg-white px-1.5 text-center shadow-sm"
+                  >
+                    <span className={`text-[10px] font-black leading-tight ${partner.color}`}>
+                      {partner.name}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
 
           {/* Kolom 2: About & Follow Us */}
