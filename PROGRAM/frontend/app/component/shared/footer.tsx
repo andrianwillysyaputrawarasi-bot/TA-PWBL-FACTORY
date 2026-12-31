@@ -49,3 +49,8 @@ export default function Footer() {
     <footer className="bg-[#072959] text-white">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12"></div>
+
+        <div className="lg:col-span-4">
+            <button type="button" onClick={() => router.push('/')} aria-label="Beranda TravelGeh" className="flex cursor-pointer items-center text-left">
+              <TravelGehLogo variant="light" size="lg" />
+            </button>
