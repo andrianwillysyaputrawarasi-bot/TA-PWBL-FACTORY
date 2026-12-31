@@ -10,3 +10,10 @@ const PAYMENT_PARTNERS = [
     { name: 'Mandiri', color: 'text-[#003D79]' },
     { name: 'BRI', color: 'text-[#00529C]' },
     ];
+
+    const ABOUT_LINKS = [
+  { label: 'Cara Pesan', path: '/cara-pesan' },
+  { label: 'Hubungi Kami', path: '/hubungi-kami' },
+  { label: 'Pusat Bantuan', path: '/bantuan' },
+  { label: 'Tentang Kami', path: '/tentang-kami' },
+    ];
