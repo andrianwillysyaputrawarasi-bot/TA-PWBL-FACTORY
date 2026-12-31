@@ -35,3 +35,13 @@ export default function ServiceDescriptionSection() {
               </g>
             </svg>
           </div>
+
+    <div className="lg:col-span-7">
+            <h2 className="text-xl font-extrabold text-slate-900 sm:text-2xl">Pesan Tiket Bus & Sewa Mobil Jadi Gampang</h2>
+            <div className="mt-6 space-y-5">
+              <div><h3 className="text-sm font-extrabold text-slate-800 sm:text-base">Mudahnya Pesan Tiket Bus dan Rental Mobil.</h3></div>
+              <div><h3 className="text-sm font-extrabold text-slate-800 sm:text-base">Banyak Pilihan Armada Terbaik.</h3></div>
+              <div><h3 className="text-sm font-extrabold text-slate-800 sm:text-base">Banyak Pilihan Cara Pembayaran.</h3></div>
+            </div>
+          </div>
+        </div>
