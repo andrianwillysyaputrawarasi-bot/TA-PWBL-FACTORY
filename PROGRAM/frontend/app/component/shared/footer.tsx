@@ -17,3 +17,10 @@ const PAYMENT_PARTNERS = [
   { label: 'Pusat Bantuan', path: '/bantuan' },
   { label: 'Tentang Kami', path: '/tentang-kami' },
     ];
+
+    const SOCIAL_LINKS = [
+  { label: 'Facebook', badge: 'f', bg: 'bg-[#1877F2]', path: '/' },
+  { label: 'Instagram', badge: 'IG', bg: 'bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600', path: '/' },
+  { label: 'TikTok', badge: 'TT', bg: 'bg-black', path: '/' },
+  { label: 'WhatsApp', badge: 'WA', bg: 'bg-[#25D366]', path: '/' },
+];
