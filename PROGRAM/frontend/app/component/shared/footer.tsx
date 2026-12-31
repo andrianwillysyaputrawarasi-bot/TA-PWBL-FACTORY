@@ -35,3 +35,10 @@ const PRODUCT_LINKS = [
   { label: 'Cek Status Pesanan', path: '/cek-pesanan' },
   { label: 'Promo & Voucher', path: '/promo' },
 ];
+
+const OTHER_LINKS = [
+    { label: 'Kebijakan Privasi', path: '/privasi' },
+  { label: 'Syarat & Ketentuan', path: '/syarat-ketentuan' },
+  { label: 'Daftarkan Armada Bus Anda', path: '/mitra' },
+  { label: 'Daftarkan Unit Rental Anda', path: '/mitra' },
+];
