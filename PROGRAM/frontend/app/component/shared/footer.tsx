@@ -54,3 +54,11 @@ export default function Footer() {
             <button type="button" onClick={() => router.push('/')} aria-label="Beranda TravelGeh" className="flex cursor-pointer items-center text-left">
               <TravelGehLogo variant="light" size="lg" />
             </button>
+
+    <div className="lg:col-span-3">
+            <h3 className="text-sm font-bold text-white">About TravelGeh</h3>
+            <ul className="mt-3.5 space-y-2.5 text-xs text-white/80">
+              {ABOUT_LINKS.map((item) => (
+                <li key={item.label}><button type="button" onClick={() => router.push(item.path)} className="cursor-pointer text-left transition hover:text-white hover:underline">{item.label}</button></li>
+              ))}
+            </ul>
