@@ -10,3 +10,11 @@ export default function ServiceDescriptionSection() {
          <rect x="28" y="34" width="304" height="252" rx="48" fill="#EBF5FF" />
          <circle cx="84" cy="84" r="36" fill="#D6EBFF" />
          <circle cx="282" cy="236" r="42" fill="#D6EBFF" />
+    
+    <path d="M256 218 C258 175, 266 142, 276 112" stroke="#8D6E63" strokeWidth="9" strokeLinecap="round" fill="none" />
+              <path d="M276 112 C250 96, 226 104, 214 118 C236 114, 256 114, 276 112 Z" fill="#4CAF50" />
+              <path d="M276 112 C298 92, 322 98, 334 114 C314 112, 294 112, 276 112 Z" fill="#66BB6A" />
+              <g transform="translate(154, 48) rotate(-8)">
+                <rect x="0" y="0" width="54" height="72" rx="10" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="2" />
+                <rect x="8" y="10" width="38" height="8" rx="4" fill="#0064D2" />
+              </g>
