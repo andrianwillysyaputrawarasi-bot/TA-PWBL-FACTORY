@@ -2,6 +2,7 @@
 
 export default function ServiceDescriptionSection() {
   return (
+
     <section className="w-full border-t border-slate-100 bg-white py-14 sm:py-20">
       <div className="mx-auto max-w-6xl space-y-16 px-4 sm:px-6 lg:space-y-24">
       <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
@@ -61,3 +62,14 @@ export default function ServiceDescriptionSection() {
               <rect x="28" y="34" width="304" height="252" rx="48" fill="#EBF5FF" />
               <g transform="translate(88, 52) rotate(-14)"><rect x="0" y="0" width="58" height="34" rx="8" fill="#EF4444" /></g>
               <g transform="translate(238, 198) rotate(12)"><rect x="0" y="0" width="54" height="32" rx="8" fill="#F43F5E" /></g>
+    
+    <g transform="translate(172, 58)"><path d="M24 84 L4 54" stroke="#FFEDD5" strokeWidth="12" strokeLinecap="round" /></g>
+              <rect x="92" y="210" width="104" height="72" rx="16" fill="#0064D2" />
+              <g transform="translate(88, 130)"><circle cx="52" cy="52" r="46" fill="#FACC15" stroke="#FFFFFF" strokeWidth="4" /></g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
