@@ -75,3 +75,12 @@ export default function Footer() {
               ))}
             </ul>
           </div>
+
+    <div className="lg:col-span-2">
+            <h3 className="text-sm font-bold text-white">Products</h3>
+            <ul className="mt-3.5 space-y-2.5 text-xs text-white/80">
+              {PRODUCT_LINKS.map((product) => (
+                <li key={product.label}><button type="button" onClick={() => router.push(product.path)} className="cursor-pointer text-left transition hover:text-white hover:underline">{product.label}</button></li>
+              ))}
+            </ul>
+          </div>
