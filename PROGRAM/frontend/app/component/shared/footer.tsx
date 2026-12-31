@@ -62,3 +62,16 @@ export default function Footer() {
                 <li key={item.label}><button type="button" onClick={() => router.push(item.path)} className="cursor-pointer text-left transition hover:text-white hover:underline">{item.label}</button></li>
               ))}
             </ul>
+
+    <h3 className="mt-8 text-sm font-bold text-white">Follow us on</h3>
+            <ul className="mt-3.5 space-y-2.5 text-xs text-white/80">
+              {SOCIAL_LINKS.map((social) => (
+                <li key={social.label}>
+                  <button type="button" onClick={() => router.push(social.path)} className="flex cursor-pointer items-center gap-2.5 transition hover:text-white">
+                    <span className={`flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-extrabold text-white ${social.bg}`}>{social.badge}</span>
+                    <span className="hover:underline">{social.label}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
