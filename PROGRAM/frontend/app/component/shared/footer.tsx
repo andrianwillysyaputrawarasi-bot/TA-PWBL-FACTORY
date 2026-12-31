@@ -42,3 +42,10 @@ const OTHER_LINKS = [
   { label: 'Daftarkan Armada Bus Anda', path: '/mitra' },
   { label: 'Daftarkan Unit Rental Anda', path: '/mitra' },
 ];
+
+export default function Footer() {
+  const router = useRouter();
+  return (
+    <footer className="bg-[#072959] text-white">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12"></div>
