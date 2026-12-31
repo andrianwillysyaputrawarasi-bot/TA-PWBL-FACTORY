@@ -58,7 +58,18 @@ export default function HomePage() {
       {/* 1. Navbar & Hero Pencarian Bus / Sewa Mobil */}
       <HeroSearchSection />
 
-     
+      {/* 2. Section Promo Spesial dengan Animasi Geser */}
+      <PromoCarousel />
+
+      {/* 3. Section Jalan-jalan Hemat Naik Bus (Filter Kelas & Harga Coret) */}
+      <BusPromoSection />
+
+      {/* 4. Gap Banner Promo Aplikasi & QR Code */}
+      <AppPromoBanner />
+
+      {/* 5. Section Sewa Mobil Terhemat di Destinasi Terbaik (Filter Area Lampung) */}
+      <CarRentalPromoSection />
+
       {/* 6. Section Armada Sewa Mobil Terlaris */}
       <section className="mx-auto max-w-6xl px-4 pb-16 pt-2 sm:px-6">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
@@ -124,7 +135,11 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* 7. Section Deskripsi Layanan & Keunggulan (Zig-Zag dengan Ilustrasi) */}
+      <ServiceDescriptionSection />
 
+      {/* 8. Footer */}
+      <Footer />
     </main>
   );
 }
