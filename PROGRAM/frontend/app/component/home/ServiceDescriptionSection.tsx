@@ -26,3 +26,12 @@ export default function ServiceDescriptionSection() {
                 <path d="M32 136 L40 74 C42 66, 86 66, 88 74 L96 136 Z" fill="#FDA4AF" />
               </g>
               <rect x="148" y="196" width="112" height="82" rx="16" fill="#0064D2" />
+
+    <g transform="translate(152, 114)">
+                <circle cx="52" cy="52" r="46" fill="#FACC15" stroke="#FFFFFF" strokeWidth="4" />
+                <rect x="20" y="14" width="28" height="16" rx="6" fill="#1E293B" />
+                <rect x="56" y="14" width="28" height="16" rx="6" fill="#1E293B" />
+                <path d="M36 62 Q52 80 68 62 Z" fill="#EA580C" />
+              </g>
+            </svg>
+          </div>
