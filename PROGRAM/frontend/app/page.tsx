@@ -1,8 +1,13 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { Car, MapPin, ArrowRight } from "lucide-react";
 import HeroSearchSection from "./component/home/HeroSearchSection";
+import PromoCarousel from "./component/home/PromoCarousel";
+import BusPromoSection from "./component/home/BusPromoSection";
+import AppPromoBanner from "./component/home/AppPromoBanner";
+import CarRentalPromoSection from "./component/home/CarRentalPromoSection";
+import ServiceDescriptionSection from "./component/home/ServiceDescriptionSection";
+import Footer from "./component/shared/footer";
+
 
 
 const POPULAR_CARS = [
