@@ -18,3 +18,11 @@ export default function ServiceDescriptionSection() {
                 <rect x="0" y="0" width="54" height="72" rx="10" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="2" />
                 <rect x="8" y="10" width="38" height="8" rx="4" fill="#0064D2" />
               </g>
+
+    <g transform="translate(52, 66)">
+                <ellipse cx="64" cy="34" rx="34" ry="12" fill="#FDBA74" />
+                <path d="M44 34 C44 16, 84 16, 84 34 Z" fill="#FB923C" />
+                <circle cx="64" cy="46" r="17" fill="#FFEDD5" />
+                <path d="M32 136 L40 74 C42 66, 86 66, 88 74 L96 136 Z" fill="#FDA4AF" />
+              </g>
+              <rect x="148" y="196" width="112" height="82" rx="16" fill="#0064D2" />
