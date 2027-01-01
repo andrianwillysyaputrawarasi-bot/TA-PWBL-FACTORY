@@ -1,13 +1,20 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { Bus, Car, Sparkles, Smartphone } from "lucide-react";
 
 export default function AppPromoBanner() {
+  const router = useRouter();
+
+  const handleOpenPromo = () => {
+    router.push("/promo");
+  };
+
   return (
     <section className="my-4 w-full bg-gradient-to-r from-[#DCEEFF] via-[#E8F4FF] to-[#DCEEFF] py-6 sm:py-8">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="relative flex flex-col items-center justify-between gap-6 rounded-2xl border border-sky-200/90 bg-gradient-to-r from-white via-[#F5FAFF] to-[#D9EEFF] px-5 py-6 shadow-sm md:flex-row md:px-8 md:py-6">
-          {/* Teks Promo */}
+          {/* Teks Promo & Tombol Download */}
           <div className="z-10 flex flex-1 flex-col items-center text-center md:items-start md:text-left">
             <h3 className="text-sm font-extrabold text-slate-800 sm:text-base md:text-lg">
               Serbu promo dan benefit di aplikasi TravelGeh!
@@ -21,76 +28,34 @@ export default function AppPromoBanner() {
                 </span>
               </p>
             </div>
-          </div>
 
-          {/* QR Code */}
-          <div className="z-10 flex shrink-0 flex-col items-center rounded-xl border-[3px] border-[#0064D2] bg-white p-2 shadow-md">
-            <svg
-              viewBox="0 0 100 100"
-              className="h-20 w-20 text-slate-900 sm:h-24 sm:w-24"
-              aria-label="QR Code Download Aplikasi TravelGeh"
-            >
-              {/* Finder Kiri Atas */}
-              <rect
-                x="6"
-                y="6"
-                width="26"
-                height="26"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="6"
-              />
-              <rect x="14" y="14" width="10" height="10" fill="currentColor" />
-              {/* Finder Kanan Atas */}
-              <rect
-                x="68"
-                y="6"
-                width="26"
-                height="26"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="6"
-              />
-              <rect x="76" y="14" width="10" height="10" fill="currentColor" />
-              {/* Finder Kiri Bawah */}
-              <rect
-                x="6"
-                y="68"
-                width="26"
-                height="26"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="6"
-              />
-              <rect x="14" y="76" width="10" height="10" fill="currentColor" />
-              {/* Pola Data Atas */}
-              <rect x="40" y="8" width="6" height="6" fill="currentColor" />
-              <rect x="52" y="8" width="8" height="6" fill="currentColor" />
-              <rect x="44" y="20" width="6" height="10" fill="currentColor" />
-              <rect x="56" y="22" width="6" height="6" fill="currentColor" />
-              {/* Pola Data Tengah */}
-              <rect x="8" y="42" width="10" height="6" fill="currentColor" />
-              <rect x="24" y="40" width="6" height="12" fill="currentColor" />
-              <rect x="38" y="38" width="10" height="10" fill="#0064D2" />
-              <rect x="54" y="40" width="8" height="6" fill="currentColor" />
-              <rect x="68" y="42" width="6" height="10" fill="currentColor" />
-              <rect x="82" y="40" width="10" height="6" fill="currentColor" />
-              {/* Pola Data Bawah */}
-              <rect x="10" y="54" width="8" height="6" fill="currentColor" />
-              <rect x="38" y="54" width="6" height="8" fill="currentColor" />
-              <rect x="50" y="52" width="10" height="10" fill="currentColor" />
-              <rect x="76" y="54" width="8" height="6" fill="currentColor" />
-              <rect x="42" y="68" width="6" height="10" fill="currentColor" />
-              <rect x="54" y="72" width="10" height="6" fill="currentColor" />
-              <rect x="70" y="68" width="8" height="8" fill="currentColor" />
-              <rect x="84" y="72" width="8" height="10" fill="currentColor" />
-              <rect x="40" y="86" width="12" height="6" fill="currentColor" />
-              <rect x="60" y="84" width="8" height="8" fill="currentColor" />
-              <rect x="76" y="86" width="16" height="6" fill="currentColor" />
-            </svg>
-            <span className="mt-1 text-[10px] font-bold text-slate-600">
-              Scan buat download
-            </span>
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-3 md:justify-start">
+              <button
+                type="button"
+                onClick={handleOpenPromo}
+                className="flex items-center gap-2 rounded-lg bg-slate-900 px-3.5 py-2 text-left text-white transition hover:bg-slate-800"
+              >
+                <Smartphone className="h-4 w-4" />
+                <div className="leading-tight">
+                  <div className="text-[9px] text-slate-300">
+                    Download on the
+                  </div>
+                  <div className="text-xs font-bold">App Store</div>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleOpenPromo}
+                className="flex items-center gap-2 rounded-lg bg-slate-900 px-3.5 py-2 text-left text-white transition hover:bg-slate-800"
+              >
+                <div className="h-3.5 w-3.5 rounded-sm bg-gradient-to-br from-emerald-400 to-sky-500" />
+                <div className="leading-tight">
+                  <div className="text-[9px] text-slate-300">GET IT ON</div>
+                  <div className="text-xs font-bold">Google Play</div>
+                </div>
+              </button>
+            </div>
           </div>
 
           {/* Ilustrasi Maskot */}
