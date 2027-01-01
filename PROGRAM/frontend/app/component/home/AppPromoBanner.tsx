@@ -1,60 +1,55 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { Bus, Car, Sparkles, Smartphone } from "lucide-react";
+import {
+  Bus,
+  Car,
+  Sparkles,
+  Smartphone,
+  ShieldCheck,
+  TicketPercent,
+  Zap,
+} from "lucide-react";
 
 export default function AppPromoBanner() {
-  const router = useRouter();
-
-  const handleOpenPromo = () => {
-    router.push("/promo");
-  };
-
   return (
     <section className="my-4 w-full bg-gradient-to-r from-[#DCEEFF] via-[#E8F4FF] to-[#DCEEFF] py-6 sm:py-8">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="relative flex flex-col items-center justify-between gap-6 rounded-2xl border border-sky-200/90 bg-gradient-to-r from-white via-[#F5FAFF] to-[#D9EEFF] px-5 py-6 shadow-sm md:flex-row md:px-8 md:py-6">
-          {/* Teks Promo & Tombol Download */}
+        <div className="relative flex flex-col items-center justify-between gap-6 rounded-2xl border border-sky-200/90 bg-gradient-to-r from-white via-[#F5FAFF] to-[#D9EEFF] px-5 py-6 shadow-sm md:flex-row md:px-8 md:py-7">
+          {/* Teks Promo & Badge Keunggulan */}
           <div className="z-10 flex flex-1 flex-col items-center text-center md:items-start md:text-left">
-            <h3 className="text-sm font-extrabold text-slate-800 sm:text-base md:text-lg">
-              Serbu promo dan benefit di aplikasi TravelGeh!
+            <h3 className="text-base font-extrabold text-slate-800 sm:text-lg md:text-xl">
+              Perjalanan keliling Lampung jadi lebih hemat &amp; praktis!
             </h3>
+
             <div className="relative mt-2.5 inline-flex items-center rounded-r-full rounded-tl-xl bg-gradient-to-r from-[#00B4F0] via-[#0095DA] to-[#0064D2] px-5 py-2.5 text-white shadow-md md:-ml-10 md:pl-10">
               <span className="pointer-events-none absolute -bottom-2 left-0 hidden h-2 w-2.5 rounded-bl-full bg-[#004494] md:block" />
               <p className="text-sm font-medium tracking-tight sm:text-lg md:text-xl">
                 <span className="font-black">Hemat s.d. IDR 2jt</span>{" "}
                 <span className="font-normal text-white/95">
-                  untuk transaksi pertama
+                  untuk transaksi pertama di TravelGeh
                 </span>
               </p>
             </div>
 
-            <div className="mt-4 flex flex-wrap items-center justify-center gap-3 md:justify-start">
-              <button
-                type="button"
-                onClick={handleOpenPromo}
-                className="flex items-center gap-2 rounded-lg bg-slate-900 px-3.5 py-2 text-left text-white transition hover:bg-slate-800"
-              >
-                <Smartphone className="h-4 w-4" />
-                <div className="leading-tight">
-                  <div className="text-[9px] text-slate-300">
-                    Download on the
-                  </div>
-                  <div className="text-xs font-bold">App Store</div>
-                </div>
-              </button>
+            <p className="mt-3 max-w-xl text-xs leading-relaxed text-slate-600 sm:text-sm">
+              Pesan tiket bus dan sewa mobil lebih cepat, klaim voucher eksklusif,
+              serta pantau seluruh pesananmu dengan mudah dalam satu aplikasi.
+            </p>
 
-              <button
-                type="button"
-                onClick={handleOpenPromo}
-                className="flex items-center gap-2 rounded-lg bg-slate-900 px-3.5 py-2 text-left text-white transition hover:bg-slate-800"
-              >
-                <div className="h-3.5 w-3.5 rounded-sm bg-gradient-to-br from-emerald-400 to-sky-500" />
-                <div className="leading-tight">
-                  <div className="text-[9px] text-slate-300">GET IT ON</div>
-                  <div className="text-xs font-bold">Google Play</div>
-                </div>
-              </button>
+            {/* Keunggulan Singkat */}
+            <div className="mt-3 flex flex-wrap items-center justify-center gap-2 md:justify-start">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-200 bg-white/80 px-3 py-1 text-[11px] font-semibold text-slate-700">
+                <TicketPercent className="h-3.5 w-3.5 text-[#0064D2]" />
+                Promo Harian
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-200 bg-white/80 px-3 py-1 text-[11px] font-semibold text-slate-700">
+                <Zap className="h-3.5 w-3.5 text-amber-500" />
+                Booking Cepat
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-200 bg-white/80 px-3 py-1 text-[11px] font-semibold text-slate-700">
+                <ShieldCheck className="h-3.5 w-3.5 text-emerald-500" />
+                Aman &amp; Terpercaya
+              </span>
             </div>
           </div>
 
