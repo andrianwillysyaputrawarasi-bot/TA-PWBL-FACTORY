@@ -9,7 +9,7 @@ interface PromoItem {
   discountUnit: string; promoCode: string; gradient: string; targetUrl: string;
 }
 const PROMO_LIST: PromoItem[] = [
-  { id: 'promo-1212', badge: 'GEBYAR AKHIR TAHUN', category: 'ALL', title: 'Promo Spesial LampungTrans', subtitle: 'Diskon hingga + instant cashback', 
+  { id: 'promo-1212', badge: 'GEBYAR AKHIR TAHUN', category: 'ALL', title: 'Promo Spesial TravelGeh', subtitle: 'Diskon hingga + instant cashback', 
     discountMain: '50', discountUnit: '%', promoCode: 'LAMPUNG50', 
     gradient: 'from-[#0047AB] via-[#0064D2] to-[#1E88E5]', targetUrl: '/bus/search' },
 
@@ -54,7 +54,7 @@ export default function PromoCarousel() {
 return (
     <section className="mx-auto max-w-6xl px-4 pb-6 pt-12 sm:px-6">
       <div className="mb-5 flex items-center justify-between">
-        <h2 className="flex items-center gap-2 text-xl font-extrabold text-slate-900 sm:text-2xl"><span>Promo spesial di LampungTrans</span><span className="text-2xl">🎉</span></h2>
+        <h2 className="flex items-center gap-2 text-xl font-extrabold text-slate-900 sm:text-2xl"><span>Promo spesial di TravelGeh</span><span className="text-2xl">🎉</span></h2>
         <button type="button" onClick={() => router.push('/promo')} className="cursor-pointer text-xs font-bold text-[#0064D2] hover:underline sm:text-sm">Lihat Semua Promo</button>
       </div>
       <div className="relative">
