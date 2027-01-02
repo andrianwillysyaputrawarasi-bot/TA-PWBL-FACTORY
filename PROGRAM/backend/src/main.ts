@@ -22,7 +22,7 @@ async function bootstrap() {
   const port = Number(process.env.PORT) || 3001;
   await app.listen(port);
   Logger.log(
-    `API LampungTrans berjalan di http://localhost:${port}`,
+    `API TravelGeh berjalan di http://localhost:${port}`,
     'Bootstrap',
   );
 }
